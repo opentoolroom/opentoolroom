@@ -2,7 +2,9 @@
 
 The parts of OpenToolroom talk to each other only through the formats in this folder, published as JSON Schema. Any part can be replaced as long as it reads and writes the same format.
 
-> **Status:** the first draft arrives with [0.0.1](../ROADMAP.md). There are no schemas here yet.
+> **Status:** first draft. [`drawing-doc.schema.json`](drawing-doc.schema.json) is here now, version 0.1.0, and it can still change. The other records come with the release that needs them.
+
+See a filled one: [EX-01.json](../benchmarks/practice/EX-01.json), made for [this drawing](../benchmarks/practice/EX-01_example_bracket.pdf).
 
 | Record | Made by | Holds |
 | :-- | :-- | :-- |
@@ -24,6 +26,8 @@ The parts of OpenToolroom talk to each other only through the formats in this fo
 - Numbers are stored as text with their unit, exactly as printed, because 25.0 is not the same as 25.
 - Positions are in points from the top left of the page, after any rotation.
 - Calculated lengths are in mm, mass in kg, time in minutes, and money in whole paise (or the smallest unit of the currency) with a currency code.
+- A value that is not printed is left out. A place that could not be read goes in `not_read`. Nothing is guessed.
+- A boxed or bracketed size never takes the general tolerance.
 - Every record stores its own version number, so old files keep opening after an update.
 - A small update only adds fields. A big one ships with a converter.
 - A change starts as a public proposal in an [issue](https://github.com/opentoolroom/opentoolroom/issues/new/choose).

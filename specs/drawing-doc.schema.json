@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/opentoolroom/opentoolroom/main/specs/drawing-doc.schema.json",
+  "title": "DrawingDoc",
+  "description": "What is printed on one drawing. A reader writes it, a person corrects it, and right answers for tests use the same format.",
+  "type": "object",
+  "required": ["format", "format_version", "id", "source", "unit", "pages", "title_block", "callouts"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": "opentoolroom.drawing_doc"},
+    "format_version": {"type": "string", "pattern": "^0\\.1\\.\\d+$"},
+    "id": {"type": "string", "minLength": 1},
+    "source": {
+      "type": "object",
+      "required": ["file"],
+      "additionalProperties": false,
+      "properties": {
+        "file": {"type": "string", "description": "File name only, never a full path"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Ties the record to one exact file"}
+      }
+    },
+    "reader": {
+      "type": "object",
+      "description": "The program that read the drawing. Left out of right answers.",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": {"name": {"type": "string"}, "version": {"type": "string"}, "model": {"type": "string", "description": "AI model, if one was used"}}
+    },
+    "checked": {
+      "type": "object",
+      "description": "Whether a person compared the record with the drawing",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"enum": ["draft", "confirmed"]},
+        "drafted_by": {"type": "string"},
+        "by": {"type": "string"},
+        "on": {"type": "string", "format": "date"}
+      },
+      "if": {"properties": {"status": {"const": "confirmed"}}},
+      "then": {"required": ["by", "on"]}
+    },
+    "unit": {"enum": ["mm", "inch"], "description": "Unit of every length on the drawing. Angles are always in degrees and surface finish in micrometres"},
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["page", "width", "height"],
+        "additionalProperties": false,
+        "properties": {
+          "page": {"type": "integer", "minimum": 1},
+          "width": {"type": "number", "exclusiveMinimum": 0, "description": "Points, after rotation"},
+          "height": {"type": "number", "exclusiveMinimum": 0, "description": "Points, after rotation"}
+        }
+      }
+    },
+    "title_block": {
+      "type": "object",
+      "description": "Printed text. A field that is not on the drawing is left out, never guessed.",
+      "additionalProperties": false,
+      "properties": {
+        "title": {"type": "string"},
+        "number": {"type": "string"},
+        "revision": {"type": "string"},
+        "material": {"type": "string"},
+        "general_tolerance": {"type": "string"},
+        "scale": {"type": "string"},
+        "date": {"type": "string"},
+        "weight": {"type": "string"},
+        "projection": {"enum": ["first", "third"]}
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "datums": {"type": "array", "description": "Datum letters marked on the part", "items": {"type": "string", "pattern": "^[A-Z]{1,2}$"}, "uniqueItems": true},
+    "remarks": {"type": "array", "description": "Problems seen on the drawing itself", "items": {"type": "string"}},
+    "callouts": {"type": "array", "items": {"$ref": "#/$defs/callout"}},
+    "not_read": {
+      "type": "array",
+      "description": "Places where the reader saw something but could not read it. An empty list means nothing was missed, so a reader must never hide a miss.",
+      "items": {
+        "type": "object",
+        "required": ["page", "box", "reason"],
+        "additionalProperties": false,
+        "properties": {"page": {"type": "integer", "minimum": 1}, "box": {"$ref": "#/$defs/box"}, "reason": {"type": "string"}}
+      }
+    }
+  },
+  "$defs": {
+    "number": {
+      "type": "string",
+      "description": "The digits exactly as printed. 25.0 is not 25, and a decimal comma stays a comma.",
+      "pattern": "^\\d+([.,]\\d+)?$"
+    },
+    "signed": {"type": "string", "description": "A limit with its printed sign. A zero may have no sign.", "pattern": "^([+-]\\d+([.,]\\d+)?|0+([.,]0+)?)$"},
+    "box": {
+      "type": "array",
+      "description": "Left, top, right, bottom in points from the top left of the page",
+      "prefixItems": [{"type": "number"}, {"type": "number"}, {"type": "number"}, {"type": "number"}],
+      "items": false,
+      "minItems": 4
+    },
+    "callout": {
+      "type": "object",
+      "required": ["id", "page", "box", "text", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "page": {"type": "integer", "minimum": 1},
+        "box": {"anyOf": [{"$ref": "#/$defs/box"}, {"type": "null"}]},
+        "text": {"type": "string", "minLength": 1, "description": "The whole callout as a person would type it"},
+        "kind": {"enum": ["length", "diameter", "radius", "angle", "thread", "chamfer", "gdt", "surface_finish", "hardware"]},
+        "count": {"type": "integer", "minimum": 1, "description": "4 in 4xØ3,2. Left out when nothing is printed"},
+        "size": {"$ref": "#/$defs/number"},
+        "upper": {"$ref": "#/$defs/signed"},
+        "lower": {"$ref": "#/$defs/signed"},
+        "fit": {"type": "string", "description": "F7, 6H"},
+        "angle": {"$ref": "#/$defs/number"},
+        "pitch": {"$ref": "#/$defs/number"},
+        "drill": {"$ref": "#/$defs/number"},
+        "depth": {"$ref": "#/$defs/number"},
+        "depth_minimum": {"type": "boolean"},
+        "through": {"type": "boolean"},
+        "counterbore": {
+          "type": "object",
+          "required": ["diameter"],
+          "additionalProperties": false,
+          "properties": {"diameter": {"$ref": "#/$defs/number"}, "depth": {"$ref": "#/$defs/number"}}
+        },
+        "mark": {"enum": ["boxed", "bracketed"], "description": "Boxed is an exact size, bracketed is for reference. Neither ever takes the general tolerance"},
+        "ordinate": {"type": "boolean", "description": "Measured from a common zero line"},
+        "typical": {"type": "boolean"},
+        "characteristic": {"enum": ["straightness", "flatness", "circularity", "cylindricity", "line_profile", "surface_profile", "angularity", "perpendicularity", "parallelism", "position", "concentricity", "symmetry", "circular_runout", "total_runout"]},
+        "diameter_zone": {"type": "boolean"},
+        "datums": {"type": "array", "items": {"type": "string"}},
+        "lay": {"type": "string"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "flags": {"type": "array", "description": "Reasons a person should look at this value", "items": {"type": "string"}}
+      },
+      "allOf": [
+        {"if": {"properties": {"kind": {"const": "gdt"}}}, "then": {"required": ["characteristic", "size", "datums"]}},
+        {"if": {"properties": {"kind": {"const": "chamfer"}}}, "then": {"required": ["size", "angle"]}},
+        {"if": {"properties": {"kind": {"not": {"const": "hardware"}}}}, "then": {"required": ["size"]}},
+        {"if": {"required": ["upper"]}, "then": {"required": ["lower"]}},
+        {"if": {"required": ["lower"]}, "then": {"required": ["upper"]}}
+      ]
+    }
+  }
+}

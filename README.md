@@ -119,7 +119,7 @@ Every value keeps its printed text, its place on the sheet, how it was read and 
 }
 ```
 
-Numbers are kept as text, because 25.0 on a drawing is not the same as 25. The format will be published as JSON Schema in [`specs`](specs).
+Numbers are kept as text, because 25.0 on a drawing is not the same as 25. The first draft of the format is in [`specs`](specs) as JSON Schema.
 
 ## Your choice of AI
 
@@ -149,8 +149,8 @@ One core reads every drawing. A part pack adds what is special about one type of
 
 Work moves by release, not by date. Each release does something useful by itself.
 
-- [ ] **0.0.0 Groundwork.** 20 drawings with right answers, a test of what their PDF text holds, and the first data formats. *Working on it now.*
-- [ ] **0.0.1 Reader.** A CAD-exported PDF becomes a checked Excel sheet from the command line, with no AI. It says what it could not read.
+- [x] **0.0.0 Groundwork.** 20 drawings with right answers, a test of what their PDF text holds, and the first data formats.
+- [ ] **0.0.1 Reader.** A CAD-exported PDF becomes a checked Excel sheet from the command line, with no AI. It says what it could not read. *Working on it now.*
 - [ ] **0.0.2 AI reading.** Symbols, scans and photos work, and a test compares how well each AI model reads.
 - [ ] **0.0.3 Receive and review.** Upload in the browser, correct values on the drawing, and approve them.
 - [ ] **0.0.4 Inspection.** Ballooned PDF and inspection sheet.

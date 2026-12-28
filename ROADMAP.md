@@ -6,8 +6,8 @@ Work moves by release, with no dates. A release goes out when its conditions are
 
 | Release | What it does | Status |
 | :-- | :-- | :-- |
-| **0.0.0 Groundwork** | 20 drawings with right answers, a test of what their PDF text holds, and the first data formats | Working on it now |
-| **0.0.1 Reader** | A CAD-exported PDF of a sheet metal or milled part becomes a checked Excel sheet, from the command line, with no AI. It says what it could not read | Planned |
+| **0.0.0 Groundwork** | 20 drawings with right answers, a test of what their PDF text holds, and the first data formats | Done |
+| **0.0.1 Reader** | A CAD-exported PDF of a sheet metal or milled part becomes a checked Excel sheet, from the command line, with no AI. It says what it could not read | Working on it now |
 | **0.0.2 AI reading** | Symbols, scans and photos work, scanned callouts are read twice, and the accuracy test compares models | Planned |
 | **0.0.3 Receive and review** | Upload in the browser, correct values on the drawing, approve, with history and backup | Planned |
 | **0.0.4 Inspection** | Ballooned PDF and inspection sheet, the first service on the service kit | Planned |
@@ -15,6 +15,13 @@ Work moves by release, with no dates. A release goes out when its conditions are
 | **0.0.6 Milled quote** | The milling rules, on the same rate card | Planned |
 | **0.0.7 Optional 3D and DXF** | Extra facts from a STEP or DXF file, and a comparison with the drawing | Planned |
 | **0.1.0 Public release** | Simple install, guides, sample jobs, published accuracy | Planned |
+
+### What the groundwork gave
+
+- [x] First data format, [`DrawingDoc`](specs/drawing-doc.schema.json)
+- [x] Scoring script and PDF text test, in [`benchmarks`](benchmarks)
+- [x] Right answers for 20 drawings, checked by a person
+- [x] A page for checking answers against the drawings
 
 ### The first checkpoint
 
