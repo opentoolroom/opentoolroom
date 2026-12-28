@@ -87,12 +87,35 @@ class Scoring(unittest.TestCase):
 
     def test_an_invented_size_is_counted(self):
         self.read["callouts"].append({"page": 1, "box": [0, 0, 5, 5], "text": "99", "kind": "length", "size": "99"})
-        self.assertEqual(self.counts()["size", "not on the drawing"], 1)
+        self.assertEqual(self.counts()["size", "invented, not flagged"], 1)
+        self.read["callouts"][-1]["flags"] = ["far from the part"]
+        self.assertEqual(self.counts()["size", "invented, flagged"], 1)
+
+    def test_an_invented_size_fails_the_checkpoint_until_it_is_flagged(self):
+        extra = {"id": "x", "page": 1, "box": [0, 0, 5, 5], "text": "99", "kind": "length", "size": "99"}
+        self.read["callouts"].append(extra)
+        for flags, code in (([], 1), (["far from the part"], 0)):
+            extra["flags"] = flags
+            with tempfile.TemporaryDirectory() as folder:
+                (Path(folder) / "x.json").write_text(json.dumps(self.read), encoding="utf-8")
+                self.assertEqual(run(score, PRACTICE, folder)[0], code)
+
+    def test_a_flag_on_a_right_value_is_reported(self):
+        self.read["callouts"][0]["flags"] = ["unclear digit"]
+        n = self.counts()
+        self.assertEqual((n["size", "right"], n["size", "right, but flagged"]), (9, 1))
+
+    def test_page_area_given_up_counts_overlap_once(self):
+        page = {"page": 1, "width": 100, "height": 100}
+        boxes = [[0, 0, 50, 50], [25, 0, 75, 50], [90, 90, 200, 200]]
+        read = {"not_read": [{"page": 1, "box": b, "reason": ""} for b in boxes]}
+        self.assertAlmostEqual(score.covered(read, page), 0.385)
+        self.assertEqual(score.covered({}, page), 0)
 
     def test_right_number_in_the_wrong_place_does_not_count(self):
         self.read["callouts"][0]["box"] = [700, 500, 720, 510]
         n = self.counts()
-        self.assertEqual((n["size", "missed, hidden"], n["size", "not on the drawing"]), (1, 1))
+        self.assertEqual((n["size", "missed, hidden"], n["size", "invented, not flagged"]), (1, 1))
 
     def test_equal_sizes_are_each_counted_once(self):
         twin = copy.deepcopy(self.answer["callouts"][0])

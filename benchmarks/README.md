@@ -23,7 +23,7 @@ The checking page is one HTML file that works offline. It shows each value besid
 
 Answers and reader output use the same format, [`DrawingDoc`](../specs/drawing-doc.schema.json). An answer file says `draft` until a person has compared it with the drawing, and `confirmed` after that.
 
-The score keeps four kinds of mistake apart, because they cost a shop different amounts:
+The score keeps six kinds of mistake apart, because they cost a shop different amounts:
 
 | Mistake | Meaning |
 | :-- | :-- |
@@ -31,6 +31,10 @@ The score keeps four kinds of mistake apart, because they cost a shop different 
 | Wrong, not flagged | The value is wrong, and nothing says so. The worst one |
 | Missed, shown | The reader says that it could not read this place |
 | Missed, hidden | The size is missing, and nothing says so |
+| Invented, flagged | The value is not on the drawing, and the reader asked for a check |
+| Invented, not flagged | The value is not on the drawing, and nothing says so |
+
+The first checkpoint needs 90% of sizes right, and none of the three mistakes that nothing warns about. The score also shows how many right values carry a flag, and how much of each page the reader gave up on. A reader that flags everything, or marks the whole page as not read, helps nobody.
 
 ## What the first 20 drawings hold
 

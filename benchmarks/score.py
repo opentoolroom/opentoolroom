@@ -77,6 +77,19 @@ def pair(answers, read):
     return pairs, left
 
 
+def covered(output, page):
+    """Share of one page that the reader gave up on, from 0 to 1."""
+    boxes = [b["box"] for b in output.get("not_read", []) if b["page"] == page["page"]]
+    boxes = [(max(0, l), max(0, t), min(page["width"], r), min(page["height"], b)) for l, t, r, b in boxes]
+    area, edges = 0, sorted({x for l, _, r, _ in boxes for x in (l, r)})
+    for left, right in zip(edges, edges[1:]):
+        reached = 0
+        for top, bottom in sorted((t, b) for l, t, r, b in boxes if l <= left and r >= right):
+            area += (right - left) * max(0, bottom - max(top, reached))
+            reached = max(reached, bottom)
+    return area / (page["width"] * page["height"])
+
+
 def compare(answer, output):
     """Count one drawing. Returns the counts and a list of mistakes."""
     n, mistakes = Counter(), []
@@ -94,6 +107,7 @@ def compare(answer, output):
             j, right = pairs[i]
             if right:
                 n[g, "right"] += 1
+                n[g, "right, but flagged"] += bool(read[j].get("flags"))
                 continue
             flagged = bool(read[j].get("flags"))
             n[g, "wrong, flagged" if flagged else "wrong, not flagged"] += 1
@@ -103,8 +117,9 @@ def compare(answer, output):
             n[g, "missed, shown" if shown else "missed, hidden"] += 1
             mistakes.append((a["id"], a["text"], "not read" if shown else "MISSED WITHOUT SAYING SO"))
     for j in sorted(extra):
-        n[group(read[j]), "not on the drawing"] += 1
-        mistakes.append(("", read[j]["text"], "is not on the drawing"))
+        flagged = bool(read[j].get("flags"))
+        n[group(read[j]), "invented, flagged" if flagged else "invented, not flagged"] += 1
+        mistakes.append(("", read[j]["text"], "is not on the drawing" + ("" if flagged else ", NOT FLAGGED")))
     return n, mistakes
 
 
@@ -114,7 +129,7 @@ def percent(part, whole):
 
 def f1(n, g):
     wrong = n[g, "wrong, flagged"] + n[g, "wrong, not flagged"]
-    read = n[g, "right"] + wrong + n[g, "not on the drawing"]
+    read = n[g, "right"] + wrong + n[g, "invented, flagged"] + n[g, "invented, not flagged"]
     total = n[g, "printed"] + read
     return f"{2 * n[g, 'right'] / total:.3f}" if total else "-"
 
@@ -127,31 +142,38 @@ def main(argv=None):
     args = p.parse_args(argv)
     answers, outputs = load(args.answers), load(args.output)
 
-    total = Counter()
+    total, given_up = Counter(), []
     for name, answer in sorted(answers.items()):
         n, mistakes = compare(answer, outputs.get(name))
         total += n
+        if name in outputs:
+            given_up += [(covered(outputs[name], page), name, page["page"]) for page in answer["pages"]]
         print(f"{name}: {n['size', 'right']} of {n['size', 'printed']} sizes right"
               + ("" if name in outputs else ", the reader gave no file"))
         if args.mistakes:
             for where, text, what in mistakes:
                 print(f"    {where or '-':10} {text}  ->  {what}")
 
-    columns = ["printed", "right", "wrong, flagged", "wrong, not flagged",
-               "missed, shown", "missed, hidden", "not on the drawing"]
+    columns = ["printed", "right", "right, but flagged", "wrong, flagged", "wrong, not flagged",
+               "missed, shown", "missed, hidden", "invented, flagged", "invented, not flagged"]
     print()
     for g in ["size", "gdt", "surface_finish", "hardware"]:
         if not any(total[g, c] for c in columns):
             continue
         print({"size": "Sizes", "gdt": "GD&T frames", "surface_finish": "Surface finish", "hardware": "Hardware"}[g])
         for c in columns:
-            print(f"  {c:20} {total[g, c]:5}  {percent(total[g, c], total[g, 'printed']) if c != 'not on the drawing' else ''}")
-        print(f"  {'F1':20} {f1(total, g):>5}")
+            print(f"  {c:22} {total[g, c]:5}  {percent(total[g, c], total[g, 'printed']) if 'invented' not in c else ''}".rstrip())
+        print(f"  {'F1':22} {f1(total, g):>5}")
+
+    if given_up:
+        most, name, page = max(given_up)
+        print(f"Page area marked as not read: {100 * sum(g[0] for g in given_up) / len(given_up):.1f}% on average, "
+              f"at most {100 * most:.1f}% ({name}, page {page})")
 
     drafts = [k for k, d in answers.items() if d.get("checked", {}).get("status") != "confirmed"]
     if drafts:
         print(f"\nNote: {len(drafts)} of {len(answers)} answer files are drafts that no person has confirmed.")
-    hidden = sum(v for (_, c), v in total.items() if c in ("missed, hidden", "wrong, not flagged"))
+    hidden = sum(v for (_, c), v in total.items() if c in ("missed, hidden", "wrong, not flagged", "invented, not flagged"))
     printed, right = total["size", "printed"], total["size", "right"]
     passed = printed > 0 and 100 * right >= PASS_MARK * printed and not hidden
     print(f"\nFirst checkpoint ({PASS_MARK}% of sizes right and no hidden mistake): {'PASSED' if passed else 'NOT PASSED'}")
