@@ -1,0 +1,42 @@
+name: Bug report
+description: Something crashes, gives an error or behaves in an unexpected way.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This form is public.** Never attach a customer's or employer's drawing. Use a drawing you own, or describe the problem in words.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "0.0.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Computer
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Error message
+      description: Paste the full message. Remove customer names, file names and API keys first.
+      render: text
+  - type: checkboxes
+    id: confidential
+    attributes:
+      label: Confidentiality
+      options:
+        - label: Nothing here is confidential, and I am allowed to share it publicly.
+          required: true

@@ -1,0 +1,40 @@
+# Private drawings: anything in a folder named "private" is never committed
+private/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+*.tsbuildinfo
+
+# Build output
+dist/
+build/
+
+# Local data
+*.sqlite
+*.sqlite3
+*.db
+/data/
+
+# Editors and systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+~$*

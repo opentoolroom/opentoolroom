@@ -1,0 +1,58 @@
+name: Misread callout
+description: A value was read wrong, missed or invented.
+title: "Misread: "
+labels: [misread]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This form is public.** Never attach a customer's or employer's drawing. Use a drawing you own, or describe the problem in words.
+  - type: input
+    id: printed
+    attributes:
+      label: What is printed on the drawing?
+      placeholder: "2x M8x1.25"
+    validations:
+      required: true
+  - type: input
+    id: read
+    attributes:
+      label: What did OpenToolroom read?
+      description: Write "missed" if it was not found at all.
+      placeholder: "2x M8x1.5"
+    validations:
+      required: true
+  - type: dropdown
+    id: flagged
+    attributes:
+      label: Was it flagged for review?
+      description: A wrong value that was not flagged is fixed first.
+      options: ["Yes", "No", Not sure]
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: What kind of file was it?
+      options: [PDF exported from CAD, Scan, Phone photo, Not sure]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: OpenToolroom version and AI model
+      placeholder: "0.0.2, no AI"
+    validations:
+      required: true
+  - type: textarea
+    id: picture
+    attributes:
+      label: Picture of the callout
+      description: A crop of the one callout is enough. Check that no title block or part number is visible.
+  - type: checkboxes
+    id: confidential
+    attributes:
+      label: Confidentiality
+      options:
+        - label: Nothing here is confidential, and I am allowed to share it publicly.
+          required: true

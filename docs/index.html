@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenToolroom project guide</title>
+<meta name="description" content="How OpenToolroom reads and checks mechanical drawings, what is in the repository, what comes in each release, and how to help build it.">
+<meta name="theme-color" content="#0E1116">
+<link rel="canonical" href="https://opentoolroom.github.io/opentoolroom/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OpenToolroom project guide">
+<meta property="og:description" content="Open-source AI that reads mechanical drawings, checks every value and asks an engineer.">
+<meta property="og:url" content="https://opentoolroom.github.io/opentoolroom/">
+<meta property="og:image" content="https://opentoolroom.github.io/opentoolroom/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main" aria-label="OpenToolroom project guide, top of page"><svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><g transform="translate(0 0) scale(1)"><path fill="#2458E6" d="M10 0H74L100 26V90A10 10 0 0 1 90 100H10A10 10 0 0 1 0 90V10A10 10 0 0 1 10 0Z"/><path fill="#fff" transform="translate(57 43) rotate(-45)" d="M25.67 -13.5H-4.79L-12.59 0L-4.79 13.5H25.67A29 29 0 0 1 -26.83 11H-48A11 11 0 0 1 -48 -11H-26.83A29 29 0 0 1 25.67 -13.5Z"/></g></svg><span>OpenToolroom</span></a>
+    <nav aria-label="On this page">
+      <a href="#steps">Architecture</a>
+      <a href="#checks">Checks</a>
+      <a href="#folders">Repository</a>
+      <a href="#releases">Releases</a>
+      <a href="#help">Help build it</a>
+    </nav>
+    <a class="btn navy" href="https://github.com/opentoolroom/opentoolroom">GitHub</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <h1>How OpenToolroom works, and how to help build it</h1>
+    <div class="intro">
+      <p class="lead">A free, open-source app that reads a mechanical drawing with AI, checks every value with engineering rules, and leaves the decision to an engineer.</p>
+      <div>
+        <div class="acts">
+          <a class="btn amber" href="https://github.com/opentoolroom/opentoolroom">Follow on GitHub</a>
+          <a class="txt" href="https://deepakbuildsai.com/opentoolroom/">Try a check on the website</a>
+        </div>
+        <p class="status">In development. There is nothing to install yet, and work towards version 0.0.1 has started.</p>
+      </div>
+    </div>
+
+    <figure class="demo" id="demo">
+      <div class="view"><svg class="sheet" viewBox="0 0 760 560" role="img" aria-label="Sample drawing of a milled mounting plate, 120 by 80 by 16 mm, with a 25 mm bore, four holes and two threads"><rect x="12" y="12" width="736" height="536" fill="none" stroke="#F2F5FA" stroke-width="1.6"/><rect x="118" y="140" width="360" height="240" fill="none" stroke="#F2F5FA" stroke-width="2.4"/><circle cx="148" cy="170" r="9.9" fill="none" stroke="#F2F5FA" stroke-width="2.2"/><path d="M132 170 164 170" fill="none" stroke="#7F8A9A" stroke-width="0.8" stroke-dasharray="9 2 2 2"/><path d="M148 154 148 186" fill="none" stroke="#7F8A9A" stroke-width="0.8" stroke-dasharray="9 2 2 2"/><circle cx="148" cy="350" r="9.9" fill="none" stroke="#F2F5FA" stroke-width="2.2"/><path d="M132 350 164 350" fill="none" stroke="#7F8A9A" stroke-width="0.8" stroke-dasharray="9 2 2 2"/><path d="M148 334 148 366" fill="none" stroke="#7F8A9A" stroke-width="0.8" stroke-dasharray="9 2 2 2"/><circle cx="448" cy="170" r="9.9" fill="none" stroke="#F2F5FA" stroke-width="2.2"/><path d="M432 170 464 170" fill="none" stroke="#7F8A9A" stroke-width="0.8" stroke-dasharray="9 2 2 2"/><path d="M448 154 448 186" fill="none" stroke="#7F8A9A" stroke-width="0.8" stroke-dasharray="9 2 2 2"/><circle cx="448" cy="350" r="9.9" fill="none" stroke="#F2F5FA" stroke-width="2.2"/><path d="M432 350 464 350" fill="none" stroke="#7F8A9A" stroke-width="0.8" stroke-dasharray="9 2 2 2"/><path d="M448 334 448 366" fill="none" stroke="#7F8A9A" stroke-width="0.8" stroke-dasharray="9 2 2 2"/><circle cx="298" cy="260" r="37.5" fill="none" stroke="#F2F5FA" stroke-width="2.2"/><circle cx="202" cy="260" r="10.2" fill="none" stroke="#F2F5FA" stroke-width="2.2"/><path d="M202 248A12 12 0 1 0 214 260" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path d="M202 242 202 278" fill="none" stroke="#7F8A9A" stroke-width="0.8" stroke-dasharray="9 2 2 2"/><circle cx="394" cy="260" r="10.2" fill="none" stroke="#F2F5FA" stroke-width="2.2"/><path d="M394 248A12 12 0 1 0 406 260" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path d="M394 242 394 278" fill="none" stroke="#7F8A9A" stroke-width="0.8" stroke-dasharray="9 2 2 2"/><path d="M108 260 488 260" fill="none" stroke="#7F8A9A" stroke-width="0.8" stroke-dasharray="18 3 3 3"/><path d="M298 130 298 390" fill="none" stroke="#7F8A9A" stroke-width="0.8" stroke-dasharray="18 3 3 3"/><rect x="600" y="140" width="48" height="240" fill="none" stroke="#F2F5FA" stroke-width="2.4"/><path d="M600 222.5 648 222.5" fill="none" stroke="#F2F5FA" stroke-width="1.3" stroke-dasharray="7 4"/><path d="M600 297.5 648 297.5" fill="none" stroke="#F2F5FA" stroke-width="1.3" stroke-dasharray="7 4"/><path d="M590 260 658 260" fill="none" stroke="#7F8A9A" stroke-width="0.8" stroke-dasharray="14 3 3 3"/><path d="M600 160.1 648 160.1" fill="none" stroke="#F2F5FA" stroke-width="1.3" stroke-dasharray="7 4"/><path d="M600 179.9 648 179.9" fill="none" stroke="#F2F5FA" stroke-width="1.3" stroke-dasharray="7 4"/><path d="M590 170 658 170" fill="none" stroke="#7F8A9A" stroke-width="0.8" stroke-dasharray="14 3 3 3"/><path d="M600 340.1 648 340.1" fill="none" stroke="#F2F5FA" stroke-width="1.3" stroke-dasharray="7 4"/><path d="M600 359.9 648 359.9" fill="none" stroke="#F2F5FA" stroke-width="1.3" stroke-dasharray="7 4"/><path d="M590 350 658 350" fill="none" stroke="#7F8A9A" stroke-width="0.8" stroke-dasharray="14 3 3 3"/><path d="M148 384 148 424" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path d="M448 384 448 424" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path d="M148 418 448 418" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path fill="#7F8A9A" d="M148 418L158.84 419.86L158.84 416.14Z"/><path fill="#7F8A9A" d="M448 418L437.16 416.14L437.16 419.86Z"/><text x="298" y="408" font-size="17" text-anchor="middle">100</text><rect x="276.7" y="391.85" width="42.6" height="20.74" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path d="M118 384 118 462" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path d="M478 384 478 462" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path d="M118 456 478 456" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path fill="#7F8A9A" d="M118 456L128.84 457.86L128.84 454.14Z"/><path fill="#7F8A9A" d="M478 456L467.16 454.14L467.16 457.86Z"/><text x="298" y="449" font-size="17" text-anchor="middle">120 ±0.2</text><path d="M114 170 84 170" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path d="M114 350 84 350" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path d="M90 170 90 350" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path fill="#7F8A9A" d="M90 170L88.14 180.84L91.86 180.84Z"/><path fill="#7F8A9A" d="M90 350L91.86 339.16L88.14 339.16Z"/><text x="80" y="260" font-size="17" text-anchor="middle" transform="rotate(-90 80 260)">60</text><rect x="63.85" y="243.8" width="20.74" height="32.4" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path d="M114 140 46 140" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path d="M114 380 46 380" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path d="M52 140 52 380" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path fill="#7F8A9A" d="M52 140L50.14 150.84L53.86 150.84Z"/><path fill="#7F8A9A" d="M52 380L53.86 369.16L50.14 369.16Z"/><text x="45" y="260" font-size="17" text-anchor="middle" transform="rotate(-90 45 260)">80</text><path d="M600 384 600 424" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path d="M648 384 648 424" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path d="M600 418 648 418" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path fill="#7F8A9A" d="M600 418L610.84 419.86L610.84 416.14Z"/><path fill="#7F8A9A" d="M648 418L637.16 416.14L637.16 419.86Z"/><text x="624" y="411" font-size="17" text-anchor="middle"></text><text x="624" y="444" font-size="17" text-anchor="middle">16 ±0.1</text><path d="M202 279 202 330" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path d="M394 279 394 330" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path d="M202 324 394 324" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path fill="#7F8A9A" d="M202 324L212.84 325.86L212.84 322.14Z"/><path fill="#7F8A9A" d="M394 324L383.16 322.14L383.16 325.86Z"/><text x="340" y="317" font-size="17" text-anchor="middle">64</text><path d="M200.33 248.12 189 98 90 98" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path fill="#7F8A9A" d="M200.33 248.12L201.37 237.17L197.66 237.45Z"/><text x="188" y="91" font-size="17" text-anchor="end">2x M8x1.5</text><path d="M312.05 225.23 332 60 260 60" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path fill="#7F8A9A" d="M312.05 225.23L315.2 214.69L311.5 214.24Z"/><text x="328" y="51" font-size="17" text-anchor="end">Ø25 H7</text><path d="M452.95 161.43 486 64 626 64" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><path fill="#7F8A9A" d="M452.95 161.43L458.2 151.76L454.67 150.56Z"/><text x="492" y="57" font-size="17">4x Ø6.6 THRU</text><rect x="492" y="72" width="26" height="26" fill="none" stroke="#F2F5FA" stroke-width="1.3"/><circle cx="505" cy="85" r="6" fill="none" stroke="#F2F5FA" stroke-width="1.4"/><path d="M495 85 515 85" fill="none" stroke="#F2F5FA" stroke-width="1.4"/><path d="M505 75 505 95" fill="none" stroke="#F2F5FA" stroke-width="1.4"/><rect x="518" y="72" width="62" height="26" fill="none" stroke="#F2F5FA" stroke-width="1.3"/><text x="549" y="91" font-size="17" text-anchor="middle">Ø0.2</text><rect x="580" y="72" width="24" height="26" fill="none" stroke="#F2F5FA" stroke-width="1.3"/><text x="592" y="91" font-size="17" text-anchor="middle">A</text><rect x="604" y="72" width="24" height="26" fill="none" stroke="#F2F5FA" stroke-width="1.3"/><text x="616" y="91" font-size="17" text-anchor="middle">B</text><rect x="628" y="72" width="24" height="26" fill="none" stroke="#F2F5FA" stroke-width="1.3"/><text x="640" y="91" font-size="17" text-anchor="middle">C</text><path fill="#7F8A9A" d="M648 318L648 306L658 312Z"/><path d="M658 312 670 312" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><rect x="670" y="301" width="22" height="22" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><text x="681" y="318" font-size="17" text-anchor="middle">A</text><path fill="#7F8A9A" d="M478 304L478 292L488 298Z"/><path d="M488 298 500 298" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><rect x="500" y="287" width="22" height="22" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><text x="511" y="304" font-size="17" text-anchor="middle">B</text><path fill="#7F8A9A" d="M354.0 140L366.0 140L360.0 130Z"/><path d="M360 130 360 124" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><rect x="349" y="102" width="22" height="22" fill="none" stroke="#7F8A9A" stroke-width="1.1"/><text x="360" y="119" font-size="17" text-anchor="middle">C</text><rect x="430" y="476" width="318" height="72" fill="none" stroke="#F2F5FA" stroke-width="1.6"/><path d="M430 512 748 512" fill="none" stroke="#F2F5FA" stroke-width="1.1"/><path d="M608 476 608 548" fill="none" stroke="#F2F5FA" stroke-width="1.1"/><text x="440" y="500" font-size="16" class="lab">Mounting plate</text><text x="618" y="500" font-size="16" class="lab">Rev B</text><text x="440" y="536" font-size="16" class="lab">EN AW-6082 T6</text><text x="618" y="536" font-size="16" class="lab">ISO 2768-mK</text><rect class="box" data-v="hole" x="487" y="38" width="134" height="26"/><rect class="box" data-v="pos" x="487" y="67" width="170" height="36"/><rect class="box" data-v="bore" x="259" y="33" width="74" height="27"/><rect class="box flag" data-v="m8" x="89" y="72" width="103" height="26"/><rect class="box" data-v="wid" x="253" y="433" width="90" height="24"/><rect class="box" data-v="hgt" x="25" y="239" width="26" height="42"/><rect class="box" data-v="thk" x="583" y="427" width="84" height="25"/><rect class="box" data-v="mat" x="433" y="515" width="172" height="30"/></svg></div>
+      <div class="vals">
+        <p>Pick a value to see it on the drawing</p>
+        <ul><li><button type="button" data-v="hole" aria-pressed="false"><b>4x Ø6.6 THRU</b><span>±0.2, ISO 2768-m</span></button></li><li><button type="button" data-v="pos" aria-pressed="false"><b><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="5.5"/><path d="M1 10h18M10 1v18"/></svg> Ø0.2 A B C</b><span>Position</span></button></li><li><button type="button" data-v="bore" aria-pressed="false"><b>Ø25 H7</b><span>+0.021 / 0, ISO 286</span></button></li><li><button type="button" data-v="m8" class="flag" aria-pressed="true"><b>2x M8x1.5</b><span>Not an ISO pitch for M8</span></button></li><li><button type="button" data-v="wid" aria-pressed="false"><b>120 ±0.2</b><span>Printed tolerance</span></button></li><li><button type="button" data-v="hgt" aria-pressed="false"><b>80</b><span>±0.3, ISO 2768-m</span></button></li><li><button type="button" data-v="thk" aria-pressed="false"><b>16 ±0.1</b><span>Printed tolerance</span></button></li><li><button type="button" data-v="mat" aria-pressed="false"><b>EN AW-6082 T6</b><span>Material</span></button></li></ul>
+      </div>
+      <div class="record" aria-live="polite">
+        <div>
+          <h2 id="rt">2x M8x1.5</h2>
+          <p id="rw">ISO lists pitches of 1.25, 1 and 0.75 for M8. This could be a misread digit or a mistake on the drawing, so an engineer has to decide.</p>
+        </div>
+        <pre tabindex="0" aria-label="Data record for the selected value"><code id="rj">{
+  "text": "2x M8x1.5",
+  "type": "thread",
+  "count": 2,
+  "nominal": "8",
+  "pitch": "1.5",
+  "unit": "mm",
+  "page": 1,
+  "box": [89, 72, 192, 98],
+  "read_by": "pdf_text",
+  "score": 0.41,
+  "flags": ["1.5 is not an ISO pitch for M8. Expected 1.25, 1 or 0.75."]
+}</code></pre>
+      </div>
+      <figcaption>Illustration with sample data. The record is a draft of the format, and the final one may differ.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="rules" aria-label="Main rules">
+  <div class="wrap">
+    <p><span>AI copies what is printed.</span> <span>Code does every calculation.</span> <span>An engineer approves the result.</span></p>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="wrap">
+    <h2>Five steps, one server</h2>
+    <p class="sub">Each step passes a written data format to the next, so any part can be replaced without touching the others.</p>
+    <ol class="steps"><li><h3>Receive</h3><p>Checks the files, keeps the original unchanged and makes one job.</p><dl><dt>Passes on</dt><dd>Job, Part</dd></dl><a href="https://github.com/opentoolroom/opentoolroom/tree/main/packages/receive"><code>packages/receive</code></a></li><li class="core"><h3>Read and check</h3><p>Uses PDF text first and AI for pictures. Rules check and score each value.</p><dl><dt>Passes on</dt><dd>DrawingDoc</dd></dl><a href="https://github.com/opentoolroom/opentoolroom/tree/main/packages/core"><code>packages/core</code></a></li><li><h3>Review</h3><p>An engineer sees each value on the sheet, corrects it and approves the result.</p><dl><dt>Passes on</dt><dd>Approval</dd></dl><a href="https://github.com/opentoolroom/opentoolroom/tree/main/apps/web"><code>apps/web</code></a></li><li><h3>Services</h3><p>Inspection and quote use only an approved copy of the values.</p><dl><dt>Passes on</dt><dd>ServiceRun</dd></dl><a href="https://github.com/opentoolroom/opentoolroom/tree/main/services/inspection"><code>services/inspection</code></a></li><li><h3>Results</h3><p>Ballooned drawing, inspection sheet, quote PDF, cost sheet and data export.</p><dl><dt>Passes on</dt><dd>Files you keep</dd></dl><a href="https://github.com/opentoolroom/opentoolroom/tree/main/services/quote"><code>services/quote</code></a></li></ol>
+    <p class="more"><a class="txt" href="https://github.com/opentoolroom/opentoolroom/blob/main/docs/architecture.md">Read the full architecture</a> <a class="txt" href="https://github.com/opentoolroom/opentoolroom/blob/main/docs/technology.md">See what it is built with</a></p>
+  </div>
+</section>
+
+<section id="checks">
+  <div class="wrap two">
+    <div>
+      <h2>What gets checked</h2>
+      <p class="sub">A failed check always sends the value to review, however sure the reader was.</p>
+      <table class="stack"><thead><tr><th scope="col">Check</th><th scope="col">What it catches</th></tr></thead><tbody><tr><th scope="row">ISO 286 fit against the printed tolerance</th><td>Wrong fit or misread digit</td></tr><tr><th scope="row">General tolerance: the sheet's own note, or ISO 2768</th><td>Sizes with no printed tolerance get the right one</td></tr><tr><th scope="row">Metric thread size and pitch</th><td>Misreads such as M8x1.5 or M11</td></tr><tr><th scope="row">Tolerance size against nominal</th><td>Decimal point errors</td></tr><tr><th scope="row">GD&amp;T datums exist on the sheet</th><td>Missing or wrong datum letter</td></tr><tr><th scope="row">AI value missing from the PDF's own text</th><td>Values the model invented</td></tr><tr><th scope="row">Material, revision and general tolerance present</th><td>Incomplete drawings</td></tr><tr><th scope="row">Boxed and bracketed sizes</th><td>Exact and reference sizes never get a general tolerance</td></tr><tr><th scope="row">Every text area is read or dismissed</th><td>Missed callouts</td></tr></tbody></table>
+    </div>
+    <div>
+      <h2>Part packs</h2>
+      <p class="sub">One core reads every drawing. A pack adds what is special about one type of part.</p>
+      <table class="stack"><thead><tr><th scope="col">Pack</th><th scope="col">Adds</th><th scope="col">When</th></tr></thead><tbody><tr><th scope="row">General</th><td>Sizes, fits, threads, title block and notes</td><td>Version 0.1, always on</td></tr><tr><th scope="row">Sheet metal</th><td>Thickness, bends, inserts and flat pattern</td><td>Version 0.1</td></tr><tr><th scope="row">Solid milling</th><td>Pockets, slots, counterbores and hole tables</td><td>Version 0.1</td></tr><tr><th scope="row">Turning</th><td>Diameters, grooves, tapers and centre holes</td><td>Next</td></tr><tr><th scope="row">Plastic, fixtures, casting, welding, gears</th><td>Rules of each process</td><td>By demand</td></tr></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section id="folders">
+  <div class="wrap">
+    <h2>What is in the repository</h2>
+    <p class="sub">The folders are in place, and the code arrives release by release. The core can be used anywhere under Apache-2.0. The app is AGPL-3.0, so changes offered to others stay open.</p>
+    <table class="stack"><thead><tr><th scope="col">Folder</th><th scope="col">What it does</th><th scope="col">Licence</th><th scope="col" class="num">Arrives in</th></tr></thead><tbody><tr><th scope="row"><a href="https://github.com/opentoolroom/opentoolroom/tree/main/packages/core"><code>packages/core</code></a></th><td>Reads callouts, checks and scores them</td><td class="nw">Apache-2.0</td><td class="num">0.0.1</td></tr><tr><th scope="row"><a href="https://github.com/opentoolroom/opentoolroom/tree/main/packs"><code>packs</code></a></th><td>One folder per part type</td><td class="nw">Apache-2.0</td><td class="num">0.0.1</td></tr><tr><th scope="row"><a href="https://github.com/opentoolroom/opentoolroom/tree/main/specs"><code>specs</code></a></th><td>Data formats as JSON Schema</td><td class="nw">Apache-2.0</td><td class="num">0.0.1</td></tr><tr><th scope="row"><a href="https://github.com/opentoolroom/opentoolroom/tree/main/benchmarks"><code>benchmarks</code></a></th><td>Test drawings, right answers and scoring</td><td class="nw">Apache-2.0</td><td class="num">0.0.2</td></tr><tr><th scope="row"><a href="https://github.com/opentoolroom/opentoolroom/tree/main/packages/receive"><code>packages/receive</code></a></th><td>Uploads, file checks, sorting into jobs</td><td class="nw">AGPL-3.0</td><td class="num">0.0.3</td></tr><tr><th scope="row"><a href="https://github.com/opentoolroom/opentoolroom/tree/main/apps/server"><code>apps/server</code></a></th><td>API, job queue and storage</td><td class="nw">AGPL-3.0</td><td class="num">0.0.3</td></tr><tr><th scope="row"><a href="https://github.com/opentoolroom/opentoolroom/tree/main/apps/web"><code>apps/web</code></a></th><td>Dashboard and review screen</td><td class="nw">AGPL-3.0</td><td class="num">0.0.3</td></tr><tr><th scope="row"><a href="https://github.com/opentoolroom/opentoolroom/tree/main/packages/service-kit"><code>packages/service-kit</code></a></th><td>The contract for writing a service</td><td class="nw">Apache-2.0</td><td class="num">0.0.4</td></tr><tr><th scope="row"><a href="https://github.com/opentoolroom/opentoolroom/tree/main/services/inspection"><code>services/inspection</code></a></th><td>Ballooned PDF and inspection sheet</td><td class="nw">AGPL-3.0</td><td class="num">0.0.4</td></tr><tr><th scope="row"><a href="https://github.com/opentoolroom/opentoolroom/tree/main/services/quote"><code>services/quote</code></a></th><td>Prices a part from an Excel rate card</td><td class="nw">AGPL-3.0</td><td class="num">0.0.5</td></tr><tr><th scope="row"><a href="https://github.com/opentoolroom/opentoolroom/tree/main/packages/cad"><code>packages/cad</code></a></th><td>Optional STEP and DXF reading</td><td class="nw">Apache-2.0</td><td class="num">0.0.7</td></tr></tbody></table>
+    <p class="more"><a class="txt" href="https://github.com/opentoolroom/opentoolroom/blob/main/LICENSING.md">See how the licences work</a></p>
+  </div>
+</section>
+
+<section id="releases">
+  <div class="wrap two wide-left">
+    <div>
+      <h2>Releases</h2>
+      <p class="sub">Work moves by release, not by date. Each one does something useful by itself.</p>
+      <ol class="rel"><li class="now"><span class="ver">0.0.0</span><div><h3>Groundwork <em>Working on it now</em></h3><p>20 drawings with right answers, a test of what their PDF text holds, and the first data formats.</p></div></li><li><span class="ver">0.0.1</span><div><h3>Reader</h3><p>A CAD-exported PDF becomes a checked Excel sheet from the command line, with no AI. It says what it could not read.</p></div></li><li><span class="ver">0.0.2</span><div><h3>AI reading</h3><p>Symbols, scans and photos work, and a test compares how well each AI model reads.</p></div></li><li><span class="ver">0.0.3</span><div><h3>Receive and review</h3><p>Upload in the browser, correct values on the drawing, and approve them.</p></div></li><li><span class="ver">0.0.4</span><div><h3>Inspection</h3><p>Ballooned PDF and inspection sheet.</p></div></li><li><span class="ver">0.0.5</span><div><h3>Sheet metal quote</h3><p>Prices from your own Excel rate card.</p></div></li><li><span class="ver">0.0.6</span><div><h3>Milled quote</h3><p>The same rate card, with milling rules.</p></div></li><li><span class="ver">0.0.7</span><div><h3>Optional 3D and DXF</h3><p>Extra facts from a STEP or DXF file, compared with the drawing.</p></div></li><li><span class="ver">0.1.0</span><div><h3>Public release</h3><p>Simple install, guides, sample jobs and published accuracy.</p></div></li></ol>
+    </div>
+    <div class="targets">
+      <h3>Accuracy targets</h3>
+      <p>These are targets, not results. Real scores on 50 locked test drawings will be published with each release.</p>
+      <table><thead><tr><th scope="col">Measure</th><th scope="col" class="num">0.1</th><th scope="col" class="num">1.0</th></tr></thead><tbody><tr><th scope="row">Title block, F1</th><td class="num">0.90</td><td class="num">0.95</td></tr><tr><th scope="row">Dimensions and tolerances, F1</th><td class="num">0.85</td><td class="num">0.95</td></tr><tr><th scope="row">GD&amp;T frames, F1</th><td class="num">0.75</td><td class="num">0.90</td></tr><tr><th scope="row">Values scored 0.9 or more that are right</th><td class="num">95%</td><td class="num">98%</td></tr><tr><th scope="row">Time for one A3 sheet</th><td class="num">60 s</td><td class="num">30 s</td></tr></tbody></table>
+      <p>The number of wrong values that were not flagged will be published too, because an unflagged mistake becomes scrap.</p>
+    </div>
+  </div>
+</section>
+
+<section id="help" class="help">
+  <div class="wrap">
+    <h2>You can help before there is code</h2>
+    <ul>
+      <li><h3>Tell us how you work</h3><p>How do you quote or inspect today, and which details get missed?</p><a class="txt" href="https://github.com/opentoolroom/opentoolroom/discussions">Start a discussion</a></li>
+      <li><h3>Suggest a check</h3><p>Which rule would have saved you a scrapped part?</p><a class="txt" href="https://github.com/opentoolroom/opentoolroom/issues/new?template=check_request.yml">Open a check request</a></li>
+      <li><h3>Share a drawing you own</h3><p>It becomes part of the public test set, with credit to you.</p><a class="txt" href="https://github.com/opentoolroom/opentoolroom/issues/new?template=test_drawing.yml">Offer a test drawing</a></li>
+    </ul>
+    <p class="warn">Never upload a customer's or employer's drawing. Everything on GitHub is public.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="https://deepakbuildsai.com/opentoolroom/">Website</a>
+      <a href="https://github.com/opentoolroom/opentoolroom/blob/main/ROADMAP.md">Roadmap</a>
+      <a href="https://github.com/opentoolroom/opentoolroom/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="https://github.com/opentoolroom/opentoolroom/blob/main/SECURITY.md">Security</a>
+      <a href="mailto:hello@deepakbuildsai.com?subject=OpenToolroom">hello@deepakbuildsai.com</a>
+    </nav>
+    <p>Started and maintained by <a href="https://deepakbuildsai.com/">Deepak Bhole</a>. Guides are shared under CC BY 4.0.</p>
+  </div>
+</footer>
+
+<script type="application/json" id="values">
+{
+ "hole": {
+  "why": "No tolerance is printed, so the general tolerance on the sheet applies. ISO 2768-m gives ±0.2 for sizes over 6 and up to 30 mm.",
+  "record": "{\n  \"text\": \"4x Ø6.6 THRU\",\n  \"type\": \"hole\",\n  \"count\": 4,\n  \"nominal\": \"6.6\",\n  \"upper\": \"0.2\",\n  \"lower\": \"-0.2\",\n  \"tolerance_from\": \"ISO 2768-m\",\n  \"unit\": \"mm\",\n  \"page\": 1,\n  \"box\": [487, 38, 621, 64],\n  \"read_by\": \"pdf_text\",\n  \"score\": 0.97,\n  \"flags\": []\n}"
+ },
+ "pos": {
+  "why": "The frame names datums A, B and C. All three are found on the sheet, so the check passes.",
+  "record": "{\n  \"text\": \"⌖ | Ø0.2 | A | B | C\",\n  \"type\": \"position\",\n  \"tolerance\": \"0.2\",\n  \"datums\": [\"A\", \"B\", \"C\"],\n  \"unit\": \"mm\",\n  \"page\": 1,\n  \"box\": [487, 67, 657, 103],\n  \"read_by\": \"pdf_text\",\n  \"score\": 0.93,\n  \"flags\": []\n}"
+ },
+ "bore": {
+  "why": "H7 is a fit. The limits for 25 mm come from the ISO 286 tables: 25.000 to 25.021 mm.",
+  "record": "{\n  \"text\": \"Ø25 H7\",\n  \"type\": \"hole\",\n  \"count\": 1,\n  \"nominal\": \"25\",\n  \"fit\": \"H7\",\n  \"upper\": \"0.021\",\n  \"lower\": \"0\",\n  \"tolerance_from\": \"ISO 286\",\n  \"unit\": \"mm\",\n  \"page\": 1,\n  \"box\": [259, 33, 333, 60],\n  \"read_by\": \"pdf_text\",\n  \"score\": 0.98,\n  \"flags\": []\n}"
+ },
+ "m8": {
+  "why": "ISO lists pitches of 1.25, 1 and 0.75 for M8. This could be a misread digit or a mistake on the drawing, so an engineer has to decide.",
+  "record": "{\n  \"text\": \"2x M8x1.5\",\n  \"type\": \"thread\",\n  \"count\": 2,\n  \"nominal\": \"8\",\n  \"pitch\": \"1.5\",\n  \"unit\": \"mm\",\n  \"page\": 1,\n  \"box\": [89, 72, 192, 98],\n  \"read_by\": \"pdf_text\",\n  \"score\": 0.41,\n  \"flags\": [\"1.5 is not an ISO pitch for M8. Expected 1.25, 1 or 0.75.\"]\n}"
+ },
+ "wid": {
+  "why": "The tolerance is printed beside the size, so it is used as it is.",
+  "record": "{\n  \"text\": \"120 ±0.2\",\n  \"type\": \"length\",\n  \"nominal\": \"120\",\n  \"upper\": \"0.2\",\n  \"lower\": \"-0.2\",\n  \"tolerance_from\": \"printed\",\n  \"unit\": \"mm\",\n  \"page\": 1,\n  \"box\": [253, 433, 343, 457],\n  \"read_by\": \"pdf_text\",\n  \"score\": 0.99,\n  \"flags\": []\n}"
+ },
+ "hgt": {
+  "why": "No tolerance is printed. ISO 2768-m gives ±0.3 for sizes over 30 and up to 120 mm.",
+  "record": "{\n  \"text\": \"80\",\n  \"type\": \"length\",\n  \"nominal\": \"80\",\n  \"upper\": \"0.3\",\n  \"lower\": \"-0.3\",\n  \"tolerance_from\": \"ISO 2768-m\",\n  \"unit\": \"mm\",\n  \"page\": 1,\n  \"box\": [25, 239, 51, 281],\n  \"read_by\": \"pdf_text\",\n  \"score\": 0.96,\n  \"flags\": []\n}"
+ },
+ "thk": {
+  "why": "The tolerance is printed beside the size. If a STEP file came with the drawing, its thickness would be compared too.",
+  "record": "{\n  \"text\": \"16 ±0.1\",\n  \"type\": \"length\",\n  \"nominal\": \"16\",\n  \"upper\": \"0.1\",\n  \"lower\": \"-0.1\",\n  \"tolerance_from\": \"printed\",\n  \"unit\": \"mm\",\n  \"page\": 1,\n  \"box\": [583, 427, 667, 452],\n  \"read_by\": \"pdf_text\",\n  \"score\": 0.98,\n  \"flags\": []\n}"
+ },
+ "mat": {
+  "why": "Read from the title block. A drawing with no material is flagged as incomplete.",
+  "record": "{\n  \"text\": \"EN AW-6082 T6\",\n  \"type\": \"material\",\n  \"field\": \"title_block.material\",\n  \"page\": 1,\n  \"box\": [433, 515, 605, 545],\n  \"read_by\": \"pdf_text\",\n  \"score\": 0.95,\n  \"flags\": []\n}"
+ }
+}
+</script>
+<script src="assets/main.js"></script>
+</body>
+</html>

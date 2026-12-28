@@ -1,0 +1,41 @@
+name: Test drawing
+description: Offer a drawing you own for the public test set.
+title: "Test drawing: "
+labels: [test drawing]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This form is public.** Never attach a customer's or employer's drawing. Use a drawing you own, or describe the problem in words.
+  - type: textarea
+    id: drawing
+    attributes:
+      label: The drawing
+      description: Drag in the PDF or picture. A STEP or DXF file of the same part is welcome.
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Part type
+      options: [Sheet metal, Solid milling, Other]
+    validations:
+      required: true
+  - type: input
+    id: origin
+    attributes:
+      label: Where does it come from?
+      placeholder: "I drew it myself in FreeCAD"
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights
+      options:
+        - label: I made this drawing or have written permission to publish it.
+          required: true
+        - label: I agree to share it under CC BY 4.0.
+          required: true
+        - label: It contains no customer or employer information.
+          required: true

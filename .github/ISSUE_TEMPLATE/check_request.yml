@@ -1,0 +1,32 @@
+name: Check request
+description: Suggest an engineering rule that would catch a mistake on a drawing.
+title: "Check: "
+labels: [engineering check]
+body:
+  - type: textarea
+    id: mistake
+    attributes:
+      label: Which mistake should it catch?
+      placeholder: A bend radius smaller than the sheet can take without cracking.
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: What is the rule?
+      description: Give the formula, limits or table, and one example that passes and one that fails.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where does the rule come from?
+      description: Name the standard, handbook or shop practice. Please do not paste pages from a standard.
+      placeholder: "ISO 286-2, or our shop practice"
+  - type: dropdown
+    id: type
+    attributes:
+      label: Which parts does it apply to?
+      options: [All parts, Sheet metal, Solid milling, Turning, Plastic, Jigs and fixtures, Other]
+    validations:
+      required: true
