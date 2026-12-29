@@ -7,14 +7,16 @@ Work moves by release, with no dates. A release goes out when its conditions are
 | Release | What it does | Status |
 | :-- | :-- | :-- |
 | **0.0.0 Groundwork** | 20 drawings with right answers, a test of what their PDF text holds, and the first data formats | Done |
-| **0.0.1 Reader** | A CAD-exported PDF of a sheet metal or milled part becomes a checked Excel sheet, from the command line, with no AI. It says what it could not read | Working on it now |
-| **0.0.2 AI reading** | Symbols, scans and photos work, scanned callouts are read twice, and the accuracy test compares models | Planned |
+| **0.0.1 Reader** | A CAD-exported PDF of a sheet metal or milled part becomes a checked Excel sheet, from the command line, with no AI. Common symbols drawn as lines, such as Ø, are recognised by their shape. It says what it could not read | Working on it now |
+| **0.0.2 AI reading** | Scans, photos and the remaining drawn symbols work, scanned callouts are read twice, and the accuracy test compares models | Planned |
 | **0.0.3 Receive and review** | Upload in the browser, correct values on the drawing, approve, with history and backup | Planned |
 | **0.0.4 Inspection** | Ballooned PDF and inspection sheet, the first service on the service kit | Planned |
 | **0.0.5 Sheet metal quote** | Rate card, several quantities, PDF and Excel | Planned |
 | **0.0.6 Milled quote** | The milling rules, on the same rate card | Planned |
 | **0.0.7 Optional 3D and DXF** | Extra facts from a STEP or DXF file, and a comparison with the drawing | Planned |
 | **0.1.0 Public release** | Simple install, guides, sample jobs, published accuracy | Planned |
+
+The next release starts only when the one before it is complete.
 
 ### What the groundwork gave
 
@@ -59,9 +61,9 @@ The same code and data formats run at every size.
 | **0.5 Enterprise** | Single sign-on, Kubernetes, offline install, signed images, monitoring, load test |
 | **1.0** | Data formats frozen, accuracy targets met, outside security test |
 
-## After 0.1: each part grows by itself
-
 Some company features after 0.1, such as single sign-on and audit reports, may be paid. [LICENSING.md](LICENSING.md#what-stays-free-and-what-may-be-paid) says what always stays free.
+
+## After 0.1: each part grows by itself
 
 | Part | Next | Later |
 | :-- | :-- | :-- |

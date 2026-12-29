@@ -151,7 +151,7 @@ Work moves by release, not by date. Each release does something useful by itself
 
 - [x] **0.0.0 Groundwork.** 20 drawings with right answers, a test of what their PDF text holds, and the first data formats.
 - [ ] **0.0.1 Reader.** A CAD-exported PDF becomes a checked Excel sheet from the command line, with no AI. It says what it could not read. *Working on it now.*
-- [ ] **0.0.2 AI reading.** Symbols, scans and photos work, and a test compares how well each AI model reads.
+- [ ] **0.0.2 AI reading.** Scans, photos and the remaining drawn symbols work, and a test compares how well each AI model reads.
 - [ ] **0.0.3 Receive and review.** Upload in the browser, correct values on the drawing, and approve them.
 - [ ] **0.0.4 Inspection.** Ballooned PDF and inspection sheet.
 - [ ] **0.0.5 Sheet metal quote.** Prices from your own rate card.
