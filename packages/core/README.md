@@ -14,7 +14,7 @@ Reads a drawing and returns checked values. It opens the file, reads PDF text, a
 
 ## Keep in mind
 
-AGPL packages must not be added here, because they would stop this folder from being Apache-2.0. That rules out PyMuPDF and Ultralytics YOLO.
+AGPL packages must not be added here, because they would stop this folder from being Apache-2.0. That rules out PyMuPDF and Ultralytics YOLO here. They may be used only in a [separate comparison](../../docs/technology.md#used-only-for-comparison).
 
 **Built with:** Python, pdfplumber, pypdfium2, Pydantic<br>
 **Licence:** [Apache-2.0](LICENSE)

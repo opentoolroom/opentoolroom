@@ -4,6 +4,10 @@ All notable changes are listed here. The layout follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+
+- Rules for using PyMuPDF and Ultralytics YOLO only to compare results
+
 ## [0.0.0] - 2026-12-28
 
 Groundwork. There is no app yet.

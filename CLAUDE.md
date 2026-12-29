@@ -10,7 +10,7 @@ A free, open-source app that reads mechanical drawings and turns them into check
 - Positions are in points from the top left of the page, after rotation.
 - A boxed or bracketed size never takes the general tolerance.
 - The data format is `specs/drawing-doc.schema.json`. Do not change it without asking.
-- Python 3.12 or newer, `pypdfium2` for PDF text. Do not add PyMuPDF or Ultralytics, because their licences do not fit. Ask before adding any dependency.
+- Python 3.12 or newer, `pypdfium2` for PDF text. PyMuPDF and Ultralytics YOLO are allowed only for comparing results, as described in `docs/technology.md`. Never import them in the app, core or packs. Ask before adding any dependency.
 - Build only what the current release in `ROADMAP.md` needs.
 
 ## Commands

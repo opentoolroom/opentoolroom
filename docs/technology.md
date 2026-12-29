@@ -49,11 +49,23 @@ A local AI model always runs beside the app and not inside its container, becaus
 
 | Not used | Reason |
 | :-- | :-- |
-| PyMuPDF, Ultralytics YOLO | AGPL or paid, which would stop the core from being Apache-2.0 |
+| PyMuPDF, Ultralytics YOLO | AGPL or paid, which would stop the core from being Apache-2.0. Allowed [only for comparison](#used-only-for-comparison) |
 | LiteLLM | Two small connectors cover the same models with less code to trust |
 | Redis, Celery | The database can hold the queue at this volume |
 | MinIO | Its open-source repository was archived in 2026 |
 | ingress-nginx | Retired in 2026. The Helm chart will use Gateway API |
+
+### Used only for comparison
+
+PyMuPDF and Ultralytics YOLO may be used to check how good our own reader is. This is planned and not built yet. YOLO is an AI tool, so it is not compared before 0.0.2.
+
+> [!WARNING]
+> Both are offered under AGPL-3.0 or a paid commercial licence from their makers. They are not part of OpenToolroom and are not installed with it. Anyone who installs them must follow their licence. This is general information, not legal advice.
+
+- The comparison gets its own folder under AGPL-3.0, with its own list of packages.
+- The app, the core and the packs never import them and work fully without them.
+- Each tool writes its result to a file, and the same scoring script scores every file.
+- A model trained with Ultralytics YOLO is used only for comparison. It is not shipped, unless a commercial licence from Ultralytics covers it.
 
 ## How it grows
 
