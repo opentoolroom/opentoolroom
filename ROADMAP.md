@@ -61,6 +61,8 @@ The same code and data formats run at every size.
 
 ## After 0.1: each part grows by itself
 
+Some company features after 0.1, such as single sign-on and audit reports, may be paid. [LICENSING.md](LICENSING.md#what-stays-free-and-what-may-be-paid) says what always stays free.
+
 | Part | Next | Later |
 | :-- | :-- | :-- |
 | Receive | Watched folder, email, list of missing information | WhatsApp, import of old jobs |

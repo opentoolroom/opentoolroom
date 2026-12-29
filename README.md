@@ -200,7 +200,7 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, and follow the [code of co
 
 ## Licence
 
-OpenToolroom is free for everyone, including inside a business. Every feature is part of the free version.
+OpenToolroom is free for everyone, including inside a business. Everything on the [roadmap](ROADMAP.md) up to 0.1.0 is free and open source. Some later extras may be paid, as listed in [LICENSING.md](LICENSING.md#what-stays-free-and-what-may-be-paid).
 
 | Part | Licence | In plain words |
 | :-- | :-- | :-- |

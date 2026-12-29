@@ -1,6 +1,6 @@
 # Technology
 
-> These are the choices for version 0.1 and the path after it. Everything on this page is part of the free version. The code arrives release by release, as listed in the [roadmap](../ROADMAP.md). Versions and licences were checked in December 2026.
+> These are the choices for version 0.1 and the path after it. Everything needed for version 0.1 is free. Some later company features, such as single sign-on, [may be paid](../LICENSING.md#what-stays-free-and-what-may-be-paid). The code arrives release by release, as listed in the [roadmap](../ROADMAP.md). Versions and licences were checked in December 2026.
 
 ## How choices are made
 

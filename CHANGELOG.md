@@ -8,6 +8,10 @@ All notable changes are listed here. The layout follows [Keep a Changelog](https
 
 - Rules for using PyMuPDF and Ultralytics YOLO only to compare results
 
+### Changed
+
+- The licensing page now says which parts always stay free and which later parts may be paid
+
 ## [0.0.0] - 2026-12-28
 
 Groundwork. There is no app yet.
