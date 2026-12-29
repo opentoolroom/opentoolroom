@@ -24,6 +24,18 @@ python3 scripts/check_repo.py
 
 Run the tests and `check_repo.py` before every commit. Never change an expected answer to make a score better. If a reader and an answer disagree, look at the drawing.
 
+## Where things are
+
+- `benchmarks/score.py`: scores a reader against the right answers
+- `benchmarks/pdf_text.py`: tests how much of the answers is held as PDF text
+- `benchmarks/check_page.py` and `check_page.html`: page for checking answers by eye
+- `benchmarks/tests/`: all tests. `benchmarks/practice/`: public sample drawing and answer
+- `scripts/check_repo.py`: checks links and licence files
+- `specs/`: data format. `docs/`: website (`index.html`, `assets/`) and design documents
+- `packages/`, `services/`, `apps/`, `packs/`: only README files so far
+
+Do not read `assets/*.svg` or `LICENSE` files unless the task is about them. They are large.
+
 ## This repository is public
 
 - No customer or employer drawings, ever. Add a drawing only when its licence allows it.
