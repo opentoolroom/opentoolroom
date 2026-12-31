@@ -4,6 +4,8 @@ All notable changes are listed here. The layout follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.0.1] - 2026-12-31
+
 The first version that reads drawings.
 
 ### Added
@@ -36,5 +38,6 @@ Groundwork. There is no app yet.
 - Scoring script, PDF text test, checking page and one example drawing with its answers in `benchmarks`
 - Issue forms, contributor guide, code of conduct and security policy
 
-[Unreleased]: https://github.com/opentoolroom/opentoolroom/compare/v0.0.0...main
+[Unreleased]: https://github.com/opentoolroom/opentoolroom/compare/v0.0.1...main
+[0.0.1]: https://github.com/opentoolroom/opentoolroom/releases/tag/v0.0.1
 [0.0.0]: https://github.com/opentoolroom/opentoolroom/releases/tag/v0.0.0

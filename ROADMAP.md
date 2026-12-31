@@ -7,7 +7,7 @@ Work moves by release, with no dates. A release goes out when its conditions are
 | Release | What it does | Status |
 | :-- | :-- | :-- |
 | **0.0.0 Groundwork** | 20 drawings with right answers, a test of what their PDF text holds, and the first data formats | Done |
-| **0.0.1 Reader** | A CAD-exported PDF of a sheet metal or milled part becomes a checked Excel sheet, from the command line, with no AI. Common symbols drawn as lines, such as Ø, are recognised by their shape. It says what it could not read | Working on it now <!-- before-release --> |
+| **0.0.1 Reader** | A CAD-exported PDF of a sheet metal or milled part becomes a checked Excel sheet, from the command line, with no AI. Common symbols drawn as lines, such as Ø, are recognised by their shape. It says what it could not read | Done |
 | **0.0.2 AI reading** | Scans, photos and the remaining drawn symbols work, scanned callouts are read twice, and the accuracy test compares models | Planned |
 | **0.0.3 Receive and review** | Upload in the browser, correct values on the drawing, approve, with history and backup | Planned |
 | **0.0.4 Inspection** | Ballooned PDF and inspection sheet, the first service on the service kit | Planned |

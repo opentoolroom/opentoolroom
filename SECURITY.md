@@ -17,9 +17,9 @@ This is a small project, so there is no guaranteed response time. You will be to
 
 | Version | Supported |
 | :-- | :-- |
-| None released yet | Not applicable <!-- before-release --> |
+| 0.0.1 | Yes |
 
-From the first release, fixes go into the latest version only.
+Fixes go into the latest version only.
 
 ## How the app is designed
 

@@ -2,7 +2,7 @@
 
 A fixed set of test drawings with the right answers, and a script that scores a reader against them.
 
-> **Status:** the scoring script, the checking page and seven practice drawings are here. The public test set arrives with [0.0.2](../ROADMAP.md). There are no results yet.
+> **Status:** the scoring script, the checking page and seven practice drawings are here. The public test set arrives with [0.0.2](../ROADMAP.md). The totals of each release are in [`results`](results).
 
 ## Use it
 
@@ -49,6 +49,21 @@ The score keeps six kinds of mistake apart, because they cost a shop different a
 | Missed, hidden | The size is missing, and nothing says so |
 | Invented, flagged | The value is not on the drawing, and the reader asked for a check |
 | Invented, not flagged | The value is not on the drawing, and nothing says so |
+
+## Results of 0.0.1
+
+[`results/0.0.1.json`](results/0.0.1.json) holds the totals of the released version. The reader was improved with all of these drawings, so **none of these numbers is a blind score**.
+
+| Set | Drawings | Sizes right |
+| :-- | --: | --: |
+| Building | 20 | 647 of 647 |
+| Unseen, first set, run again | 10 | 203 of 205 |
+| Last blind test, run again | 20 | 305 of 308 |
+| Practice | 7 | 49 of 54 |
+
+The blind score is the first run on the third set, before anything was changed: 304 of 308 (98.7%). The answers of the 10 drawings in the second set are drafts that no person has confirmed. In all four sets, every size that is not right is flagged or listed as not read. Only the practice drawings are public.
+
+## Limits
 
 The first checkpoint needs 90% of sizes right, and none of the three mistakes that nothing warns about. A reader that flags everything, or marks the whole page as not read, helps nobody. So the score also compares three numbers with a limit: right values that carry a flag (20%), page area not read (5% on average) and time for one page (10 s).
 

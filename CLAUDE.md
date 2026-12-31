@@ -33,7 +33,7 @@ Run the tests and `check_repo.py` before every commit. Never change an expected 
 - `benchmarks/practice/`: public practice drawings and answers. `make_practice.py` draws EX-02 to EX-07. Change the script, never the files
 - Tests are in the `tests` folder of each package, of `benchmarks` and of `scripts`
 - `scripts/check_repo.py`: checks links, licence files and SPDX lines. `check_licences.py`: licences of dependencies. `check_release.py PLAN`: refuses an unfinished release
-- Text that is only true before a release gets the comment `<!-- before-release -->`. `check_release.py` lists it
+- Text that is only true before a release gets an HTML comment with the word `before-release`. `check_release.py` lists it
 - `specs/`: data format. `docs/`: website (`index.html`, `assets/`) and design documents
 - `benchmarks/run_reader.py`: runs the reader on a folder. For unseen drawings use only `--totals`, and never open them
 - `benchmarks/answer-guide.md`: how to write right answers. Follow it for every answer file

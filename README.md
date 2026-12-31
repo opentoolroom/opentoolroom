@@ -16,7 +16,7 @@ A free, open-source app that reads a drawing with AI, checks every value with en
 and shows you what to look at before you quote or inspect.
 
 [![Status: in development](https://img.shields.io/badge/status-in%20development-FFB000?style=flat-square)](ROADMAP.md)
-[![Next release: 0.0.1](https://img.shields.io/badge/next%20release-0.0.1-1446C8?style=flat-square)](ROADMAP.md)
+[![Release: 0.0.1](https://img.shields.io/badge/release-0.0.1-1446C8?style=flat-square)](CHANGELOG.md)
 [![App: AGPL-3.0](https://img.shields.io/badge/app-AGPL--3.0-1446C8?style=flat-square)](LICENSING.md)
 [![Core: Apache-2.0](https://img.shields.io/badge/core-Apache--2.0-1446C8?style=flat-square)](LICENSING.md)
 [![Checks](https://img.shields.io/github/actions/workflow/status/opentoolroom/opentoolroom/checks.yml?branch=main&style=flat-square&label=checks)](https://github.com/opentoolroom/opentoolroom/actions/workflows/checks.yml)
@@ -36,7 +36,7 @@ and shows you what to look at before you quote or inspect.
 <p align="center"><sub>Illustration of the planned review screen, with sample data.</sub></p>
 
 > [!IMPORTANT]
-> **Version 0.0.1 is being tested and is not on PyPI yet.** You can [run it from the source](#try-it). <!-- before-release -->
+> **Version 0.0.1 is an early version.** It reads PDFs that a CAD program exported, from the command line. [Try it](#try-it), and check every sheet before use.
 > To hear about each release, choose **Watch → Custom → Releases** at the top of this page.
 
 ## Try it
@@ -55,14 +55,6 @@ Windows and macOS are not tested yet. They come after version 0.1. To try it on 
 
 ```bash
 uv tool install opentoolroom
-```
-
-Until 0.0.1 is on PyPI, use the source instead. You need Git for this: <!-- before-release -->
-
-```bash
-git clone https://github.com/opentoolroom/opentoolroom
-cd opentoolroom
-uv tool install ./apps/server
 ```
 
 If your computer does not know the command `opentoolroom` afterwards, run `uv tool update-shell` and open a new window.
@@ -201,7 +193,7 @@ One core reads every drawing. A part pack adds what is special about one type of
 Work moves by release, not by date. Each release does something useful by itself.
 
 - [x] **0.0.0 Groundwork.** 20 drawings with right answers, a test of what their PDF text holds, and the first data formats.
-- [ ] **0.0.1 Reader.** A CAD-exported PDF becomes a checked Excel sheet from the command line, with no AI. It says what it could not read. *Working on it now.* <!-- before-release -->
+- [x] **0.0.1 Reader.** A CAD-exported PDF becomes a checked Excel sheet from the command line, with no AI. It says what it could not read.
 - [ ] **0.0.2 AI reading.** Scans, photos and the remaining drawn symbols work, and a test compares how well each AI model reads.
 - [ ] **0.0.3 Receive and review.** Upload in the browser, correct values on the drawing, and approve them.
 - [ ] **0.0.4 Inspection.** Ballooned PDF and inspection sheet.

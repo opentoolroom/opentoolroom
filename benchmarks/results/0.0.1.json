@@ -1,0 +1,134 @@
+{
+  "building": {
+    "version": "0.0.1",
+    "date": "2026-12-31",
+    "computer": "Linux x86_64, Python 3.12.3",
+    "drawings": 20,
+    "hidden": 0,
+    "seconds for the slowest page": 1.1,
+    "counts": {
+      "gdt": {
+        "printed": 28,
+        "right": 28,
+        "right, but flagged": 4
+      },
+      "hardware": {
+        "printed": 1,
+        "right": 1
+      },
+      "size": {
+        "printed": 647,
+        "right": 647,
+        "right, but flagged": 53
+      },
+      "surface_finish": {
+        "printed": 11,
+        "right": 11
+      },
+      "title": {
+        "missed": 19,
+        "printed": 155,
+        "right": 136
+      }
+    },
+    "sizes right, 95% range": [
+      1.0,
+      1.0
+    ]
+  },
+  "unseen, first set, run again": {
+    "version": "0.0.1",
+    "date": "2026-12-31",
+    "computer": "Linux x86_64, Python 3.12.3",
+    "drawings": 10,
+    "hidden": 0,
+    "seconds for the slowest page": 5.6,
+    "counts": {
+      "gdt": {
+        "missed, shown": 4,
+        "printed": 4
+      },
+      "size": {
+        "missed, shown": 1,
+        "printed": 205,
+        "right": 203,
+        "right, but flagged": 13,
+        "wrong, flagged": 1
+      },
+      "surface_finish": {
+        "printed": 2,
+        "right": 2
+      }
+    },
+    "sizes right, 95% range": [
+      0.9744897959183674,
+      1.0
+    ]
+  },
+  "last blind test, run again": {
+    "version": "0.0.1",
+    "date": "2026-12-31",
+    "computer": "Linux x86_64, Python 3.12.3",
+    "drawings": 20,
+    "hidden": 0,
+    "seconds for the slowest page": 0.4,
+    "counts": {
+      "gdt": {
+        "printed": 1,
+        "right": 1,
+        "right, but flagged": 1
+      },
+      "size": {
+        "missed, shown": 2,
+        "printed": 308,
+        "right": 305,
+        "right, but flagged": 7,
+        "wrong, flagged": 1
+      },
+      "surface_finish": {
+        "printed": 21,
+        "right": 21,
+        "right, but flagged": 3
+      },
+      "title": {
+        "missed": 20,
+        "printed": 109,
+        "right": 69,
+        "wrong": 20
+      }
+    },
+    "sizes right, 95% range": [
+      0.9788732394366197,
+      1.0
+    ]
+  },
+  "practice": {
+    "version": "0.0.1",
+    "date": "2026-12-31",
+    "computer": "Linux x86_64, Python 3.12.3",
+    "drawings": 7,
+    "hidden": 0,
+    "seconds for the slowest page": 0.3,
+    "counts": {
+      "gdt": {
+        "printed": 9,
+        "right": 9,
+        "right, but flagged": 5
+      },
+      "size": {
+        "missed, shown": 5,
+        "printed": 54,
+        "right": 49,
+        "right, but flagged": 6
+      },
+      "title": {
+        "printed": 30,
+        "right": 30
+      }
+    },
+    "sizes right, 95% range": [
+      0.7209302325581395,
+      1.0
+    ]
+  }
+}

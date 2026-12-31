@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 [project]
 name = "opentoolroom-core"
-version = "0.0.1.dev0"
+version = "0.0.1"
 description = "Reads mechanical drawings from CAD PDFs"
 readme = "README.md"
 requires-python = ">=3.12"

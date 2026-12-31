@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 [project]
 name = "opentoolroom"
-version = "0.0.1.dev0"
+version = "0.0.1"
 description = "Turns mechanical drawings into checked data"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -16,7 +16,7 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering",
 ]
-dependencies = ["opentoolroom-core==0.0.1.dev0", "opentoolroom-packs==0.0.1.dev0"]
+dependencies = ["opentoolroom-core==0.0.1", "opentoolroom-packs==0.0.1"]
 
 [project.scripts]
 opentoolroom = "opentoolroom.cli:main"
