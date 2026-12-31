@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: Apache-2.0
+[project]
+name = "opentoolroom-packs"
+version = "0.0.1.dev0"
+description = "Engineering rules for each part type"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Deepak Bhole" }]
+keywords = ["mechanical drawing", "ISO 286", "ISO 2768", "tolerance", "machining"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Manufacturing",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://deepakbuildsai.com/opentoolroom/"
+Source = "https://github.com/opentoolroom/opentoolroom"
+Changelog = "https://github.com/opentoolroom/opentoolroom/blob/main/CHANGELOG.md"
+Issues = "https://github.com/opentoolroom/opentoolroom/issues"
+
+[build-system]
+requires = ["uv_build>=0.8.13,<0.9"]
+build-backend = "uv_build"
