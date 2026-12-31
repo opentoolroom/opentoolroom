@@ -1,0 +1,132 @@
+{
+  "format": "opentoolroom.drawing_doc",
+  "format_version": "0.1.1",
+  "id": "EX-05",
+  "source": {
+    "file": "EX-05_hard_cases.pdf",
+    "sha256": "57d343a2ba91173dcc4e7383db0f181afdf59daf33e7f3f22e3b605044f771ac"
+  },
+  "checked": {
+    "status": "confirmed",
+    "drafted_by": "make_practice.py",
+    "by": "Deepak Bhole",
+    "on": "2026-12-30"
+  },
+  "unit": "mm",
+  "pages": [
+    {
+      "page": 1,
+      "width": 842,
+      "height": 595
+    }
+  ],
+  "title_block": {
+    "title": "Hard cases",
+    "number": "EX-05",
+    "material": "Steel S235",
+    "scale": "NTS"
+  },
+  "notes": [
+    "ALL DIMENSIONS IN MM"
+  ],
+  "datums": [],
+  "remarks": [
+    "45°30' has minutes, which the format cannot hold",
+    "The hole table is not written as callouts"
+  ],
+  "callouts": [
+    {
+      "id": "EX-05-001",
+      "page": 1,
+      "box": [
+        98.7,
+        64,
+        141.3,
+        73
+      ],
+      "text": "25.4 [1.00]",
+      "kind": "length",
+      "size": "25.4"
+    },
+    {
+      "id": "EX-05-002",
+      "page": 1,
+      "box": [
+        257.3,
+        64,
+        282.7,
+        73
+      ],
+      "text": "45°30'",
+      "kind": "angle",
+      "size": "45"
+    },
+    {
+      "id": "EX-05-003",
+      "page": 1,
+      "box": [
+        388,
+        59,
+        405.5,
+        69
+      ],
+      "text": "Ø12",
+      "kind": "diameter",
+      "size": "12"
+    },
+    {
+      "id": "EX-05-004",
+      "page": 1,
+      "box": [
+        553.7,
+        64,
+        586.3,
+        73
+      ],
+      "text": "60 ±0.2",
+      "kind": "length",
+      "size": "60",
+      "upper": "+0.2",
+      "lower": "-0.2"
+    },
+    {
+      "id": "EX-05-005",
+      "page": 1,
+      "box": [
+        715.0,
+        64,
+        725.0,
+        73
+      ],
+      "text": "16",
+      "kind": "length",
+      "size": "16"
+    },
+    {
+      "id": "EX-05-006",
+      "page": 1,
+      "box": [
+        107.8,
+        190,
+        117.8,
+        200
+      ],
+      "text": "70",
+      "kind": "length",
+      "size": "70"
+    },
+    {
+      "id": "EX-05-007",
+      "page": 1,
+      "box": [
+        259.9,
+        184.9,
+        269.9,
+        194.9
+      ],
+      "text": "80",
+      "kind": "length",
+      "size": "80"
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "format": "opentoolroom.drawing_doc",
+  "format_version": "0.1.1",
+  "id": "EX-04",
+  "source": {
+    "file": "EX-04_geometrical_tolerances.pdf",
+    "sha256": "1f209fbfe92772d86effe7b44b568b7fa23e701233ed3b7b26a805af8cf25462"
+  },
+  "checked": {
+    "status": "confirmed",
+    "drafted_by": "make_practice.py",
+    "by": "Deepak Bhole",
+    "on": "2026-12-30"
+  },
+  "unit": "mm",
+  "pages": [
+    {
+      "page": 1,
+      "width": 842,
+      "height": 595
+    }
+  ],
+  "title_block": {
+    "title": "Geometrical tolerances",
+    "number": "EX-04",
+    "material": "Steel S235",
+    "scale": "NTS",
+    "general_tolerance": "ISO 2768:2026-m"
+  },
+  "notes": [
+    "ALL DIMENSIONS IN MM",
+    "GENERAL TOLERANCE ISO 2768:2026-m"
+  ],
+  "datums": [
+    "A",
+    "B"
+  ],
+  "remarks": [
+    "One frame names datum C, which is not on the sheet. Four frames of form tolerances name a datum"
+  ],
+  "callouts": [
+    {
+      "id": "EX-04-001",
+      "page": 1,
+      "box": [
+        430,
+        80,
+        514.0,
+        95
+      ],
+      "text": "⌖ Ø0.2 Ⓜ A B",
+      "kind": "gdt",
+      "size": "0.2",
+      "datums": [
+        "A",
+        "B"
+      ],
+      "modifiers": [
+        {
+          "sign": "Ⓜ",
+          "on": "tolerance"
+        }
+      ],
+      "characteristic": "position",
+      "diameter_zone": true
+    },
+    {
+      "id": "EX-04-002",
+      "page": 1,
+      "box": [
+        430,
+        120,
+        514.0,
+        135
+      ],
+      "text": "⌖ Ø0.3 A B Ⓜ",
+      "kind": "gdt",
+      "size": "0.3",
+      "datums": [
+        "A",
+        "B"
+      ],
+      "modifiers": [
+        {
+          "sign": "Ⓜ",
+          "on": "B"
+        }
+      ],
+      "characteristic": "position",
+      "diameter_zone": true
+    },
+    {
+      "id": "EX-04-003",
+      "page": 1,
+      "box": [
+        430,
+        160,
+        482.0,
+        175
+      ],
+      "text": "∥ 0.1 C",
+      "kind": "gdt",
+      "characteristic": "parallelism",
+      "size": "0.1",
+      "datums": [
+        "C"
+      ]
+    },
+    {
+      "id": "EX-04-004",
+      "page": 1,
+      "box": [
+        620,
+        80,
+        662.5,
+        95
+      ],
+      "text": "⏥ 0.05",
+      "kind": "gdt",
+      "characteristic": "flatness",
+      "size": "0.05",
+      "datums": []
+    },
+    {
+      "id": "EX-04-005",
+      "page": 1,
+      "box": [
+        620,
+        120,
+        676.5,
+        135
+      ],
+      "text": "⏥ 0.06 A",
+      "kind": "gdt",
+      "characteristic": "flatness",
+      "size": "0.06",
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "id": "EX-04-006",
+      "page": 1,
+      "box": [
+        620,
+        160,
+        676.5,
+        175
+      ],
+      "text": "⏤ 0.02 A",
+      "kind": "gdt",
+      "characteristic": "straightness",
+      "size": "0.02",
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "id": "EX-04-007",
+      "page": 1,
+      "box": [
+        620,
+        200,
+        676.5,
+        215
+      ],
+      "text": "○ 0.03 A",
+      "kind": "gdt",
+      "characteristic": "circularity",
+      "size": "0.03",
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "id": "EX-04-008",
+      "page": 1,
+      "box": [
+        620,
+        240,
+        676.5,
+        255
+      ],
+      "text": "⌭ 0.04 A",
+      "kind": "gdt",
+      "characteristic": "cylindricity",
+      "size": "0.04",
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "id": "EX-04-009",
+      "page": 1,
+      "box": [
+        205.0,
+        54,
+        215.0,
+        63
+      ],
+      "text": "50",
+      "kind": "length",
+      "size": "50"
+    }
+  ]
+}

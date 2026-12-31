@@ -1,0 +1,159 @@
+{
+  "format": "opentoolroom.drawing_doc",
+  "format_version": "0.1.1",
+  "id": "EX-06",
+  "source": {
+    "file": "EX-06_turned_pages.pdf",
+    "sha256": "7169a14e67ff8982c735c157221911cfd7e68027ea835410a109bf0e7dfa3563"
+  },
+  "checked": {
+    "status": "confirmed",
+    "drafted_by": "make_practice.py",
+    "by": "Deepak Bhole",
+    "on": "2026-12-30"
+  },
+  "unit": "mm",
+  "pages": [
+    {
+      "page": 1,
+      "width": 842,
+      "height": 595
+    },
+    {
+      "page": 2,
+      "width": 842,
+      "height": 595
+    },
+    {
+      "page": 3,
+      "width": 842,
+      "height": 595
+    },
+    {
+      "page": 4,
+      "width": 842,
+      "height": 595
+    }
+  ],
+  "title_block": {
+    "title": "Turned pages",
+    "number": "EX-06",
+    "material": "Steel S235",
+    "scale": "NTS"
+  },
+  "notes": [
+    "ALL DIMENSIONS IN MM"
+  ],
+  "datums": [],
+  "remarks": [],
+  "callouts": [
+    {
+      "id": "EX-06-001",
+      "page": 1,
+      "box": [
+        191.2,
+        84,
+        208.8,
+        93
+      ],
+      "text": "11.5",
+      "kind": "length",
+      "size": "11.5"
+    },
+    {
+      "id": "EX-06-002",
+      "page": 1,
+      "box": [
+        428,
+        159,
+        459.0,
+        169
+      ],
+      "text": "Ø11 H7",
+      "kind": "diameter",
+      "size": "11",
+      "fit": "H7"
+    },
+    {
+      "id": "EX-06-003",
+      "page": 2,
+      "box": [
+        191.2,
+        84,
+        208.8,
+        93
+      ],
+      "text": "12.5",
+      "kind": "length",
+      "size": "12.5"
+    },
+    {
+      "id": "EX-06-004",
+      "page": 2,
+      "box": [
+        428,
+        159,
+        459.0,
+        169
+      ],
+      "text": "Ø12 H7",
+      "kind": "diameter",
+      "size": "12",
+      "fit": "H7"
+    },
+    {
+      "id": "EX-06-005",
+      "page": 3,
+      "box": [
+        191.2,
+        84,
+        208.8,
+        93
+      ],
+      "text": "13.5",
+      "kind": "length",
+      "size": "13.5"
+    },
+    {
+      "id": "EX-06-006",
+      "page": 3,
+      "box": [
+        428,
+        159,
+        459.0,
+        169
+      ],
+      "text": "Ø13 H7",
+      "kind": "diameter",
+      "size": "13",
+      "fit": "H7"
+    },
+    {
+      "id": "EX-06-007",
+      "page": 4,
+      "box": [
+        191.2,
+        84,
+        208.8,
+        93
+      ],
+      "text": "14.5",
+      "kind": "length",
+      "size": "14.5"
+    },
+    {
+      "id": "EX-06-008",
+      "page": 4,
+      "box": [
+        428,
+        159,
+        459.0,
+        169
+      ],
+      "text": "Ø14 H7",
+      "kind": "diameter",
+      "size": "14",
+      "fit": "H7"
+    }
+  ]
+}

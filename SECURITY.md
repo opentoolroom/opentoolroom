@@ -17,15 +17,15 @@ This is a small project, so there is no guaranteed response time. You will be to
 
 | Version | Supported |
 | :-- | :-- |
-| None released yet | Not applicable |
+| 0.0.1 | Yes |
 
-From the first release, fixes go into the latest version only.
+Fixes go into the latest version only.
 
 ## How the app is designed
 
 These are the design rules for version 0.1:
 
-- It is for one user on one computer, and answers only that computer. Any other address needs a password. Accounts come in version 0.2.
+- It is for one user on one computer, and answers only that computer. Access from other computers, with user accounts, is planned for version 0.2.
 - It refuses requests that a web page sends to it from another site.
 - PDF, image and STEP files are opened in a separate process, with time and memory limits.
 - A switch blocks every hosted AI model, for shops that must stay offline.

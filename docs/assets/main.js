@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CC-BY-4.0
 // Sample drawing: pick a value in the list or on the sheet to see its record.
 const values = JSON.parse(document.getElementById('values').textContent);
 const demo = document.getElementById('demo');

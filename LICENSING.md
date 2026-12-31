@@ -32,11 +32,18 @@ A `LICENSE` file inside a folder covers that folder and everything below it. Whe
 
 The aim is that anyone can connect their own service through the service kit under any licence, open or closed. A written exception that says this will be published here before version 0.0.4, the first release with services.
 
-## A promise
+## What stays free and what may be paid
 
-Every feature of OpenToolroom is free and open source, and a released feature will never be moved behind a payment.
+| Always free | May be paid later |
+| :-- | :-- |
+| Everything on the [roadmap](ROADMAP.md) up to 0.1.0: reading, review, inspection sheets and quotes | Reading models trained by the project |
+| The data formats and the scoring tool | Models trained for one customer |
+| Use on your own computer | Company features: single sign-on, audit reports, and connections to ERP and PLM systems |
+| Connecting any AI model you choose | Services: deployment, modifications, hosting and support |
 
-The project will be paid for by services, not by locked features. Later, manufacturers will be able to pay for work such as deployment, modifications and support.
+**The promise:** a feature that was released free will never be moved behind a payment. The free version always works without the paid parts.
+
+Nothing is for sale today.
 
 ## Name and logo
 

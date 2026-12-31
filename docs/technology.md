@@ -1,6 +1,6 @@
 # Technology
 
-> These are the choices for version 0.1 and the path after it. Everything on this page is part of the free version. The code arrives release by release, as listed in the [roadmap](../ROADMAP.md). Versions and licences were checked in December 2026.
+> These are the choices for version 0.1 and the path after it. Everything needed for version 0.1 is free. Some later company features, such as single sign-on, [may be paid](../LICENSING.md#what-stays-free-and-what-may-be-paid). The code arrives release by release, as listed in the [roadmap](../ROADMAP.md). Versions and licences were checked in December 2026.
 
 ## How choices are made
 
@@ -31,8 +31,8 @@ A local AI model always runs beside the app and not inside its container, becaus
 | Area | Choice | Reason |
 | :-- | :-- | :-- |
 | Language | Python 3.14. Versions 3.12 and 3.13 also work | The CAD engine has no build for 3.15 yet |
-| Reading PDFs | pdfplumber, pypdfium2 | Permissive licences, so the core can stay Apache-2.0 |
-| Data formats | Pydantic, JSON Schema | One definition for the code and for [`specs`](../specs) |
+| Reading PDFs | pypdfium2 | Permissive licences, so the core can stay Apache-2.0. It gives text, angles and lines, so no second library is needed |
+| Data formats | JSON Schema. Pydantic when the API comes | One definition for the code and for [`specs`](../specs) |
 | AI models | Two small connectors, on httpx | Few packages to trust in an app that holds customer drawings |
 | API | FastAPI | Describes its own API, which the dashboard and other tools can use |
 | Database | SQLAlchemy, Alembic, SQLite, PostgreSQL 18 | One set of code for a single PC and a server |
@@ -43,17 +43,31 @@ A local AI model always runs beside the app and not inside its container, becaus
 | STEP and DXF, optional | OpenCascade through cadquery-ocp, ezdxf | A separate install, because the CAD engine is large |
 | 3D viewer, later | three.js | The server converts the STEP file, so the browser stays light |
 | HTTPS on a server | Caddy | Gets and renews certificates by itself |
-| Quality | uv, Ruff, pytest, Playwright, GitHub Actions | Quick checks on every change |
+| Quality | uv, Ruff, mypy, pytest, Playwright, GitHub Actions | Quick checks on every change |
+
+**In use today:** pypdfium2 and openpyxl. For development also uv, Ruff, mypy, pytest, jsonschema, Pillow, ReportLab and GitHub Actions. `scripts/check_licences.py` looks at the licence of every package that users install.
 
 ### Left out on purpose
 
 | Not used | Reason |
 | :-- | :-- |
-| PyMuPDF, Ultralytics YOLO | AGPL or paid, which would stop the core from being Apache-2.0 |
+| PyMuPDF, Ultralytics YOLO | AGPL or paid, which would stop the core from being Apache-2.0. Allowed [only for comparison](#used-only-for-comparison) |
 | LiteLLM | Two small connectors cover the same models with less code to trust |
 | Redis, Celery | The database can hold the queue at this volume |
 | MinIO | Its open-source repository was archived in 2026 |
 | ingress-nginx | Retired in 2026. The Helm chart will use Gateway API |
+
+### Used only for comparison
+
+PyMuPDF and Ultralytics YOLO may be used to check how good our own reader is. This is planned and not built yet. YOLO is an AI tool, so it is not compared before 0.0.2.
+
+> [!WARNING]
+> Both are offered under AGPL-3.0 or a paid commercial licence from their makers. They are not part of OpenToolroom and are not installed with it. Anyone who installs them must follow their licence. This is general information, not legal advice.
+
+- The comparison gets its own folder under AGPL-3.0, with its own list of packages.
+- The app, the core and the packs never import them and work fully without them.
+- Each tool writes its result to a file, and the same scoring script scores every file.
+- A model trained with Ultralytics YOLO is used only for comparison. It is not shipped, unless a commercial licence from Ultralytics covers it.
 
 ## How it grows
 

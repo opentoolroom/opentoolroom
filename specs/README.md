@@ -2,7 +2,7 @@
 
 The parts of OpenToolroom talk to each other only through the formats in this folder, published as JSON Schema. Any part can be replaced as long as it reads and writes the same format.
 
-> **Status:** first draft. [`drawing-doc.schema.json`](drawing-doc.schema.json) is here now, version 0.1.0, and it can still change. The other records come with the release that needs them.
+> **Status:** first draft. [`drawing-doc.schema.json`](drawing-doc.schema.json) is here now, version 0.1.1, and it can still change. The other records come with the release that needs them.
 
 See a filled one: [EX-01.json](../benchmarks/practice/EX-01.json), made for [this drawing](../benchmarks/practice/EX-01_example_bracket.pdf).
 

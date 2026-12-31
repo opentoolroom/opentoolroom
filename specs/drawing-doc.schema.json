@@ -89,10 +89,10 @@
   "$defs": {
     "number": {
       "type": "string",
-      "description": "The digits exactly as printed. 25.0 is not 25, and a decimal comma stays a comma.",
-      "pattern": "^\\d+([.,]\\d+)?$"
+      "description": "The digits exactly as printed. 25.0 is not 25, and a decimal comma stays a comma. Inch drawings may print .438 without a zero in front.",
+      "pattern": "^(\\d+([.,]\\d+)?|[.,]\\d+)$"
     },
-    "signed": {"type": "string", "description": "A limit with its printed sign. A zero may have no sign.", "pattern": "^([+-]\\d+([.,]\\d+)?|0+([.,]0+)?)$"},
+    "signed": {"type": "string", "description": "A limit with its printed sign. A zero may have no sign.", "pattern": "^([+-](\\d+([.,]\\d+)?|[.,]\\d+)|0+([.,]0+)?|[.,]0+)$"},
     "box": {
       "type": "array",
       "description": "Left, top, right, bottom in points from the top left of the page",
@@ -112,6 +112,13 @@
         "kind": {"enum": ["length", "diameter", "radius", "angle", "thread", "chamfer", "gdt", "surface_finish", "hardware"]},
         "count": {"type": "integer", "minimum": 1, "description": "4 in 4xØ3,2. Left out when nothing is printed"},
         "size": {"$ref": "#/$defs/number"},
+        "limits": {
+          "type": "object",
+          "description": "A size printed as its two limits, such as 25.02 over 24.98. Then there is no size",
+          "required": ["upper", "lower"],
+          "additionalProperties": false,
+          "properties": {"upper": {"$ref": "#/$defs/number"}, "lower": {"$ref": "#/$defs/number"}}
+        },
         "upper": {"$ref": "#/$defs/signed"},
         "lower": {"$ref": "#/$defs/signed"},
         "fit": {"type": "string", "description": "F7, 6H"},
@@ -120,6 +127,8 @@
         "drill": {"$ref": "#/$defs/number"},
         "depth": {"$ref": "#/$defs/number"},
         "depth_minimum": {"type": "boolean"},
+        "depth_upper": {"$ref": "#/$defs/signed", "description": "Upper limit of the depth, when the depth has its own tolerance"},
+        "depth_lower": {"$ref": "#/$defs/signed", "description": "Lower limit of the depth"},
         "through": {"type": "boolean"},
         "counterbore": {
           "type": "object",
@@ -127,22 +136,59 @@
           "additionalProperties": false,
           "properties": {"diameter": {"$ref": "#/$defs/number"}, "depth": {"$ref": "#/$defs/number"}}
         },
+        "countersink": {
+          "type": "object",
+          "description": "Outer diameter and full angle in degrees. Some drawings print only one of them",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {"diameter": {"$ref": "#/$defs/number"}, "angle": {"$ref": "#/$defs/number"}}
+        },
         "mark": {"enum": ["boxed", "bracketed"], "description": "Boxed is an exact size, bracketed is for reference. Neither ever takes the general tolerance"},
         "ordinate": {"type": "boolean", "description": "Measured from a common zero line"},
         "typical": {"type": "boolean"},
         "characteristic": {"enum": ["straightness", "flatness", "circularity", "cylindricity", "line_profile", "surface_profile", "angularity", "perpendicularity", "parallelism", "position", "concentricity", "symmetry", "circular_runout", "total_runout"]},
         "diameter_zone": {"type": "boolean"},
         "datums": {"type": "array", "items": {"type": "string"}},
+        "modifiers": {
+          "type": "array",
+          "description": "Signs such as Ⓜ and Ⓛ in a GD&T frame, each with the place it belongs to",
+          "items": {
+            "type": "object",
+            "required": ["sign", "on"],
+            "additionalProperties": false,
+            "properties": {
+              "sign": {"type": "string", "minLength": 1},
+              "on": {"type": "string", "description": "tolerance, or the letter of the datum"}
+            }
+          }
+        },
         "lay": {"type": "string"},
+        "read_by": {"enum": ["text", "shape", "model", "person"], "description": "Where the value comes from: PDF text, PDF text with a sign recognised from its lines, an AI model or a person"},
+        "checks": {
+          "type": "object",
+          "description": "Limits that code calculated, apart from what is printed",
+          "required": ["low", "high", "from"],
+          "additionalProperties": false,
+          "properties": {
+            "low": {"type": "string", "pattern": "^-?\\d+(\\.\\d+)?$"},
+            "high": {"type": "string", "pattern": "^-?\\d+(\\.\\d+)?$"},
+            "from": {"type": "string", "description": "The standard or note that gives the tolerance, such as ISO 2768-m"}
+          }
+        },
         "confidence": {"type": "number", "minimum": 0, "maximum": 1},
         "flags": {"type": "array", "description": "Reasons a person should look at this value", "items": {"type": "string"}}
       },
       "allOf": [
         {"if": {"properties": {"kind": {"const": "gdt"}}}, "then": {"required": ["characteristic", "size", "datums"]}},
         {"if": {"properties": {"kind": {"const": "chamfer"}}}, "then": {"required": ["size", "angle"]}},
-        {"if": {"properties": {"kind": {"not": {"const": "hardware"}}}}, "then": {"required": ["size"]}},
+        {
+          "if": {"properties": {"kind": {"not": {"const": "hardware"}}}},
+          "then": {"oneOf": [{"required": ["size"]}, {"required": ["limits"], "not": {"required": ["upper"]}}]}
+        },
         {"if": {"required": ["upper"]}, "then": {"required": ["lower"]}},
-        {"if": {"required": ["lower"]}, "then": {"required": ["upper"]}}
+        {"if": {"required": ["lower"]}, "then": {"required": ["upper"]}},
+        {"if": {"required": ["depth_upper"]}, "then": {"required": ["depth", "depth_lower"]}},
+        {"if": {"required": ["depth_lower"]}, "then": {"required": ["depth", "depth_upper"]}}
       ]
     }
   }
