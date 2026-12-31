@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# The workspace. Each package has its own pyproject.toml and its own licence.
+[project]
+name = "opentoolroom-workspace"
+version = "0"
+requires-python = ">=3.12"
+dependencies = ["opentoolroom", "opentoolroom-core", "opentoolroom-packs"]
+
+[dependency-groups]
+dev = [
+    "jsonschema==4.26.0",
+    "mypy==2.5.0",
+    "pillow==13.0.0",
+    "pytest==9.2.0",
+    "reportlab==5.2.0",
+    "ruff==0.17.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/core", "packs", "apps/server"]
+
+[tool.uv.sources]
+opentoolroom = { workspace = true }
+opentoolroom-core = { workspace = true }
+opentoolroom-packs = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["packages/core/tests", "packs/tests", "apps/server/tests", "benchmarks/tests", "scripts/tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 120
+src = ["packages/core/src", "packs/src", "apps/server/src", "benchmarks", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+# Older files, written before ruff was here. Clean them when they change.
+exclude = ["benchmarks/check_page.py", "benchmarks/pdf_text.py", "benchmarks/score.py", "benchmarks/tests/test_benchmarks.py", "scripts/check_repo.py"]
+
+[tool.ruff.format]
+exclude = ["benchmarks/check_page.py", "benchmarks/pdf_text.py", "benchmarks/score.py", "benchmarks/tests/test_benchmarks.py", "scripts/check_repo.py"]
+
+[tool.mypy]
+strict = true
+files = ["packages/core/src", "packs/src", "apps/server/src"]
+
+[[tool.mypy.overrides]]
+module = ["openpyxl.*", "pypdfium2.*"]
+ignore_missing_imports = true
+follow_imports = "skip"

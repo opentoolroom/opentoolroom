@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[project]
+name = "opentoolroom"
+version = "0.0.1.dev0"
+description = "Turns mechanical drawings into checked data"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "Deepak Bhole" }]
+keywords = ["mechanical drawing", "engineering drawing", "PDF", "Excel", "inspection"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Manufacturing",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = ["opentoolroom-core==0.0.1.dev0", "opentoolroom-packs==0.0.1.dev0"]
+
+[project.scripts]
+opentoolroom = "opentoolroom.cli:main"
+
+[tool.uv.sources]
+opentoolroom-core = { workspace = true }
+opentoolroom-packs = { workspace = true }
+
+[project.urls]
+Homepage = "https://deepakbuildsai.com/opentoolroom/"
+Source = "https://github.com/opentoolroom/opentoolroom"
+Changelog = "https://github.com/opentoolroom/opentoolroom/blob/main/CHANGELOG.md"
+Issues = "https://github.com/opentoolroom/opentoolroom/issues"
+
+[build-system]
+requires = ["uv_build>=0.8.13,<0.9"]
+build-backend = "uv_build"
