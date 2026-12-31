@@ -1,0 +1,205 @@
+{
+  "format": "opentoolroom.drawing_doc",
+  "format_version": "0.1.1",
+  "id": "EX-03",
+  "source": {
+    "file": "EX-03_fits_holes_and_threads.pdf",
+    "sha256": "415e4535b40873686ecf9e7baed6c92c9b7b0908aaf523ea968dfabd3204a539"
+  },
+  "checked": {
+    "status": "confirmed",
+    "drafted_by": "make_practice.py",
+    "by": "Deepak Bhole",
+    "on": "2026-12-30"
+  },
+  "unit": "mm",
+  "pages": [
+    {
+      "page": 1,
+      "width": 842,
+      "height": 595
+    }
+  ],
+  "title_block": {
+    "title": "Fits holes and threads",
+    "number": "EX-03",
+    "material": "Steel S235",
+    "scale": "NTS",
+    "general_tolerance": "ISO 2768-1:1989-m"
+  },
+  "notes": [
+    "ALL DIMENSIONS IN MM",
+    "GENERAL TOLERANCE ISO 2768-1:1989-m"
+  ],
+  "datums": [],
+  "remarks": [],
+  "callouts": [
+    {
+      "id": "EX-03-001",
+      "page": 1,
+      "box": [
+        88,
+        59,
+        119.0,
+        69
+      ],
+      "text": "Ø25 H7",
+      "kind": "diameter",
+      "size": "25",
+      "fit": "H7"
+    },
+    {
+      "id": "EX-03-002",
+      "page": 1,
+      "box": [
+        238,
+        59,
+        267.5,
+        69
+      ],
+      "text": "Ø25 g6",
+      "kind": "diameter",
+      "size": "25",
+      "fit": "g6"
+    },
+    {
+      "id": "EX-03-003",
+      "page": 1,
+      "box": [
+        388,
+        59,
+        419.0,
+        69
+      ],
+      "text": "Ø30 H7",
+      "kind": "diameter",
+      "size": "30",
+      "fit": "H7"
+    },
+    {
+      "id": "EX-03-004",
+      "page": 1,
+      "box": [
+        538,
+        59,
+        576.5,
+        69
+      ],
+      "text": "Ø30.5 H7",
+      "kind": "diameter",
+      "size": "30.5",
+      "fit": "H7"
+    },
+    {
+      "id": "EX-03-005",
+      "page": 1,
+      "box": [
+        688,
+        59,
+        733.5,
+        69
+      ],
+      "text": "Ø6.6 12 PL",
+      "kind": "diameter",
+      "size": "6.6",
+      "count": 12
+    },
+    {
+      "id": "EX-03-006",
+      "page": 1,
+      "box": [
+        88,
+        149,
+        154.0,
+        159
+      ],
+      "text": "4x M8x1.25 - 6H",
+      "kind": "thread",
+      "count": 4,
+      "size": "8",
+      "pitch": "1.25",
+      "fit": "6H"
+    },
+    {
+      "id": "EX-03-007",
+      "page": 1,
+      "box": [
+        238,
+        149,
+        267.5,
+        159
+      ],
+      "text": "M8x1.5",
+      "kind": "thread",
+      "size": "8",
+      "pitch": "1.5"
+    },
+    {
+      "id": "EX-03-008",
+      "page": 1,
+      "box": [
+        388,
+        138,
+        427.5,
+        159
+      ],
+      "text": "Ø9 THRU / ⌴Ø20",
+      "kind": "diameter",
+      "size": "9",
+      "through": true,
+      "counterbore": {
+        "diameter": "20"
+      }
+    },
+    {
+      "id": "EX-03-009",
+      "page": 1,
+      "box": [
+        538,
+        138,
+        577.5,
+        159
+      ],
+      "text": "Ø9 THRU / SF Ø20",
+      "kind": "diameter",
+      "size": "9",
+      "through": true,
+      "counterbore": {
+        "diameter": "20"
+      }
+    },
+    {
+      "id": "EX-03-010",
+      "page": 1,
+      "box": [
+        688,
+        138,
+        737.1,
+        159
+      ],
+      "text": "Ø5 THRU / ⌵Ø10 x 90°",
+      "kind": "diameter",
+      "size": "5",
+      "through": true,
+      "countersink": {
+        "diameter": "10",
+        "angle": "90"
+      }
+    },
+    {
+      "id": "EX-03-011",
+      "page": 1,
+      "box": [
+        88,
+        239,
+        130.0,
+        249
+      ],
+      "text": "M4x0.7 ↧8",
+      "kind": "thread",
+      "size": "4",
+      "pitch": "0.7",
+      "depth": "8"
+    }
+  ]
+}

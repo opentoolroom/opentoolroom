@@ -1,0 +1,248 @@
+{
+  "format": "opentoolroom.drawing_doc",
+  "format_version": "0.1.1",
+  "id": "EX-02",
+  "source": {
+    "file": "EX-02_sizes_and_limits.pdf",
+    "sha256": "ff9cb885b3b9c1ae6a8cc33ec290be5781302721acbcb0a6c05f37caf3bd1c9c"
+  },
+  "checked": {
+    "status": "confirmed",
+    "drafted_by": "make_practice.py",
+    "by": "Deepak Bhole",
+    "on": "2026-12-30"
+  },
+  "unit": "mm",
+  "pages": [
+    {
+      "page": 1,
+      "width": 842,
+      "height": 595
+    }
+  ],
+  "title_block": {
+    "title": "Sizes and limits",
+    "number": "EX-02",
+    "material": "Steel S235",
+    "scale": "NTS",
+    "general_tolerance": "ISO 2768-m"
+  },
+  "notes": [
+    "ALL DIMENSIONS IN MM",
+    "GENERAL TOLERANCE ISO 2768-m",
+    "=SUM(A1) IS TEXT AND NO FORMULA",
+    "@ AT THE START OF A NOTE IS TEXT TOO"
+  ],
+  "datums": [],
+  "remarks": [],
+  "callouts": [
+    {
+      "id": "EX-02-001",
+      "page": 1,
+      "box": [
+        115.0,
+        64,
+        125.0,
+        73
+      ],
+      "text": "25",
+      "kind": "length",
+      "size": "25"
+    },
+    {
+      "id": "EX-02-002",
+      "page": 1,
+      "box": [
+        261.2,
+        64,
+        278.8,
+        73
+      ],
+      "text": "25.0",
+      "kind": "length",
+      "size": "25.0"
+    },
+    {
+      "id": "EX-02-003",
+      "page": 1,
+      "box": [
+        411.2,
+        64,
+        428.8,
+        73
+      ],
+      "text": "25,0",
+      "kind": "length",
+      "size": "25,0"
+    },
+    {
+      "id": "EX-02-004",
+      "page": 1,
+      "box": [
+        565.0,
+        64,
+        575.0,
+        73
+      ],
+      "text": "30",
+      "kind": "length",
+      "size": "30"
+    },
+    {
+      "id": "EX-02-005",
+      "page": 1,
+      "box": [
+        704,
+        58,
+        726.3,
+        73
+      ],
+      "text": "30 +0.1/-0.2",
+      "kind": "length",
+      "size": "30",
+      "upper": "+0.1",
+      "lower": "-0.2"
+    },
+    {
+      "id": "EX-02-006",
+      "page": 1,
+      "box": [
+        115.0,
+        144,
+        125.0,
+        153
+      ],
+      "text": "40",
+      "kind": "length",
+      "size": "40",
+      "mark": "boxed"
+    },
+    {
+      "id": "EX-02-007",
+      "page": 1,
+      "box": [
+        259.5,
+        144,
+        280.5,
+        153
+      ],
+      "text": "(120)",
+      "kind": "length",
+      "size": "120",
+      "mark": "bracketed"
+    },
+    {
+      "id": "EX-02-008",
+      "page": 1,
+      "box": [
+        404,
+        132,
+        426.5,
+        153
+      ],
+      "text": "25.02/24.98",
+      "kind": "length",
+      "limits": {
+        "upper": "25.02",
+        "lower": "24.98"
+      }
+    },
+    {
+      "id": "EX-02-009",
+      "page": 1,
+      "box": [
+        546.0,
+        144,
+        594.0,
+        153
+      ],
+      "text": "24.98-25.02",
+      "kind": "length",
+      "limits": {
+        "upper": "25.02",
+        "lower": "24.98"
+      }
+    },
+    {
+      "id": "EX-02-010",
+      "page": 1,
+      "box": [
+        693.5,
+        144,
+        746.5,
+        153
+      ],
+      "text": "24.98 - 25.02",
+      "kind": "length",
+      "limits": {
+        "upper": "25.02",
+        "lower": "24.98"
+      }
+    },
+    {
+      "id": "EX-02-011",
+      "page": 1,
+      "box": [
+        115.0,
+        224,
+        125.0,
+        233
+      ],
+      "text": "18",
+      "kind": "length",
+      "size": "18"
+    },
+    {
+      "id": "EX-02-012",
+      "page": 1,
+      "box": [
+        140.0,
+        224,
+        150.0,
+        233
+      ],
+      "text": "35",
+      "kind": "length",
+      "size": "35"
+    },
+    {
+      "id": "EX-02-013",
+      "page": 1,
+      "box": [
+        263.2,
+        224,
+        276.8,
+        233
+      ],
+      "text": "45°",
+      "kind": "angle",
+      "size": "45"
+    },
+    {
+      "id": "EX-02-014",
+      "page": 1,
+      "box": [
+        428,
+        209,
+        450.5,
+        219
+      ],
+      "text": "SR10",
+      "kind": "radius",
+      "size": "10"
+    },
+    {
+      "id": "EX-02-015",
+      "page": 1,
+      "box": [
+        578,
+        209,
+        601.0,
+        219
+      ],
+      "text": "SØ20",
+      "kind": "diameter",
+      "size": "20"
+    }
+  ]
+}

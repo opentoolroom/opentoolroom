@@ -1,0 +1,70 @@
+{
+  "format": "opentoolroom.drawing_doc",
+  "format_version": "0.1.1",
+  "id": "EX-07",
+  "source": {
+    "file": "EX-07_letters_as_lines.pdf",
+    "sha256": "a08b987d34ca61e680de646b6abdadc03bedbedb3963d4688ef8d899a2ee9346"
+  },
+  "checked": {
+    "status": "confirmed",
+    "drafted_by": "make_practice.py",
+    "by": "Deepak Bhole",
+    "on": "2026-12-30"
+  },
+  "unit": "mm",
+  "pages": [
+    {
+      "page": 1,
+      "width": 842,
+      "height": 595
+    }
+  ],
+  "title_block": {},
+  "notes": [],
+  "datums": [],
+  "remarks": [
+    "No unit is printed. The sheet was made in mm"
+  ],
+  "callouts": [
+    {
+      "id": "EX-07-001",
+      "page": 1,
+      "box": [
+        342,
+        144,
+        358,
+        152
+      ],
+      "text": "80",
+      "kind": "length",
+      "size": "80"
+    },
+    {
+      "id": "EX-07-002",
+      "page": 1,
+      "box": [
+        342,
+        384,
+        358,
+        392
+      ],
+      "text": "25",
+      "kind": "length",
+      "size": "25"
+    },
+    {
+      "id": "EX-07-003",
+      "page": 1,
+      "box": [
+        592,
+        284,
+        608,
+        292
+      ],
+      "text": "40",
+      "kind": "length",
+      "size": "40"
+    }
+  ]
+}
