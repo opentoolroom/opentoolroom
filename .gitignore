@@ -1,5 +1,5 @@
-# Private drawings: anything in a folder named "private" is never committed
-private/
+# Private drawings: a folder named "private", or a link with that name, is never committed
+private
 
 # Secrets
 .env

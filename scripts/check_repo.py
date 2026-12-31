@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Check that links between files work and that licence files are in place.
+"""Check that links between files work, and that licence files and SPDX lines are in place.
 
 Run from anywhere: python scripts/check_repo.py
 Uses only the Python standard library.
@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP = {".git", ".venv", "node_modules", "dist", "build"}
+SKIP = {".git", ".venv", "node_modules", "dist", "build", "private"}
 
 # Folders that must carry their own Apache-2.0 licence file. See LICENSING.md.
 APACHE = [
@@ -20,8 +20,13 @@ APACHE = [
     "packs", "specs", "benchmarks", "examples",
 ]
 
+SPDX = re.compile(r"SPDX-License-Identifier: (\S+)")
+
 MD_LINK = re.compile(r"\]\(([^)\s]+)\)")
 HTML_LINK = re.compile(r"""(?:href|src|srcset)=["']([^"'\s]+)["']""")
+# READMEs that are shown on PyPI too. There only full addresses work
+ON_PYPI = ["packages/core/README.md", "packs/README.md", "apps/server/README.md"]
+HERE = re.compile(r"https://github\.com/opentoolroom/opentoolroom/(?:blob|tree)/main/")
 CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
 
 
@@ -53,12 +58,17 @@ def check_links():
             links = MD_LINK.findall(text) + HTML_LINK.findall(text)
         else:
             links = HTML_LINK.findall(text)
+        where = path.relative_to(ROOT).as_posix()
         for link in links:
-            if re.match(r"[a-z][a-z0-9+.-]*:|//", link, re.I):
+            full = HERE.match(link)
+            if where in ON_PYPI and not re.match(r"https?:", link):
+                problems.append(f"{where}: PyPI shows this page too, so the link needs its full address: {link}")
+            if full:
+                link = link[full.end():]
+            elif re.match(r"[a-z][a-z0-9+.-]*:|//", link, re.I):
                 continue  # a web address, an email or a data link
             name, _, anchor = link.partition("#")
-            target = (path.parent / unquote(name)).resolve() if name else path
-            where = path.relative_to(ROOT).as_posix()
+            target = ((ROOT if full else path.parent) / unquote(name)).resolve() if name else path
             if not target.exists():
                 problems.append(f"{where}: no such file: {link}")
             elif anchor and target.suffix in (".md", ".html"):
@@ -78,8 +88,29 @@ def check_licences():
     return problems
 
 
+def check_spdx():
+    """Every source file names the licence of its folder in one of its first lines. See LICENSING.md."""
+    problems = []
+    for path in files(".py", ".js", ".ts", ".tsx", ".css", ".toml"):
+        where = path.relative_to(ROOT).as_posix()
+        if any(where.startswith(f"{folder}/") for folder in APACHE):
+            expected = "Apache-2.0"
+        else:
+            expected = "CC-BY-4.0" if where.startswith("docs/") else "AGPL-3.0-only"
+        found = SPDX.search("\n".join(path.read_text(encoding="utf-8").splitlines()[:3]))
+        if not found:
+            problems.append(f"{where}: no SPDX line. It should name {expected}")
+        elif found[1] != expected:
+            problems.append(f"{where}: the SPDX line names {found[1]}, but the folder is {expected}")
+    return problems
+
+
+def check():
+    return check_links() + check_licences() + check_spdx()
+
+
 def main():
-    problems = check_links() + check_licences()
+    problems = check()
     for problem in problems:
         print(problem)
     print(f"{len(problems)} problem(s) found." if problems else "All checks passed.")

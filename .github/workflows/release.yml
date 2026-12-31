@@ -1,0 +1,41 @@
+name: Release
+
+# Runs when a tag such as v0.0.1 is pushed. Nothing is published before a person approves the last job in GitHub.
+# PyPI trusts this workflow by its name and its environment, so there is no password or token to keep.
+on:
+  push:
+    tags: ["v[0-9]*"]
+
+permissions:
+  contents: read
+
+jobs:
+  ready:
+    name: Version, changelog, results and licences
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: pipx install uv==0.8.13
+      - run: uv sync --locked
+      - run: uv run python scripts/check_release.py --tag "$GITHUB_REF_NAME"
+  checks:
+    name: Checks
+    uses: ./.github/workflows/checks.yml
+  publish:
+    name: Publish on PyPI
+    needs: [ready, checks]
+    runs-on: ubuntu-latest
+    environment: pypi # Set up in GitHub with a person who must approve
+    permissions:
+      id-token: write # Shows PyPI that this is the right workflow
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: dist
+      - run: pipx install uv==0.8.13
+      # The command comes last, so that it is never there without the packages that it needs.
+      # With --check-url a second try skips what is already there
+      - run: uv publish --trusted-publishing always --check-url https://pypi.org/simple/ dist/opentoolroom_core-*
+      - run: uv publish --trusted-publishing always --check-url https://pypi.org/simple/ dist/opentoolroom_packs-*
+      - run: uv publish --trusted-publishing always --check-url https://pypi.org/simple/ dist/opentoolroom-*
