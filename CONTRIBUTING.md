@@ -19,16 +19,13 @@ The project is before its first release. These help most today:
 
 ## Code contributions
 
-Code opens up after version 0.0.1 is published. Until then, please open an issue before writing code, so your work is not lost when the structure changes.
+Code from others cannot be merged yet, in any folder. A short contributor agreement is being prepared, and code opens up when it is published here. Until then, please open an issue instead of writing code, so your work is not lost.
 
-When it opens, the rules depend on the folder:
-
-- **Apache-2.0 folders** (`packages/core`, `packages/service-kit`, `packages/cad`, `packs`, `specs`, `benchmarks`, `examples`): add a sign-off line to each commit with `git commit -s`. It states that you have the right to submit the work, as described in the [Developer Certificate of Origin](https://developercertificate.org/).
-- **AGPL-3.0 folders** (`packages/receive`, `services`, `apps`): a short contributor agreement will be needed. It is being prepared, and code for these folders cannot be merged before it is published.
+When it opens, add a sign-off line to each commit with `git commit -s` as well. It states that you have the right to submit the work, as described in the [Developer Certificate of Origin](https://developercertificate.org/).
 
 [LICENSING.md](LICENSING.md) explains why the project uses two licences.
 
-## Good first tasks after 0.0.1
+## Good first tasks when code opens
 
 - A new material, thread type or ISO 286 tolerance letter
 - A rate-card template for a machine or process you know
@@ -47,7 +44,7 @@ Each one is small and has a clear test.
 1. Fork the repository and create a branch from `main`.
 2. Keep one change per pull request.
 3. Add or update a test when you change a rule or a calculation. Name the standard and table it comes from, but do not paste text from a standard, because standards are copyrighted.
-4. Run the repository check: `python scripts/check_repo.py`
+4. Run the repository check: `python scripts/check_repo.py`. It looks at links, licence files and the SPDX line at the top of each source file
 5. Fill in the pull request form.
 
 ## Conduct

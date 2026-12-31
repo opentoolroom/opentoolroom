@@ -47,7 +47,7 @@
           <a class="btn amber" href="https://github.com/opentoolroom/opentoolroom">Follow on GitHub</a>
           <a class="txt" href="https://deepakbuildsai.com/opentoolroom/">Try a check on the website</a>
         </div>
-        <p class="status">In development. There is nothing to install yet, and work towards version 0.0.1 has started.</p>
+        <p class="status">In development. Version 0.0.1 is being tested. <a href="https://github.com/opentoolroom/opentoolroom#try-it">Try it from the source</a>. <!-- before-release --></p>
       </div>
     </div>
 
@@ -63,17 +63,16 @@
           <p id="rw">ISO lists pitches of 1.25, 1 and 0.75 for M8. This could be a misread digit or a mistake on the drawing, so an engineer has to decide.</p>
         </div>
         <pre tabindex="0" aria-label="Data record for the selected value"><code id="rj">{
-  "text": "2x M8x1.5",
-  "type": "thread",
-  "count": 2,
-  "nominal": "8",
-  "pitch": "1.5",
-  "unit": "mm",
+  "id": "plate-004",
   "page": 1,
   "box": [89, 72, 192, 98],
-  "read_by": "pdf_text",
-  "score": 0.41,
-  "flags": ["1.5 is not an ISO pitch for M8. Expected 1.25, 1 or 0.75."]
+  "text": "2x M8x1.5",
+  "kind": "thread",
+  "count": 2,
+  "size": "8",
+  "pitch": "1.5",
+  "read_by": "text",
+  "flags": ["1.5 is no pitch of ISO 261 for M8"]
 }</code></pre>
       </div>
       <figcaption>Illustration with sample data. The record is a draft of the format, and the final one may differ.</figcaption>
@@ -166,35 +165,35 @@
 {
  "hole": {
   "why": "No tolerance is printed, so the general tolerance on the sheet applies. ISO 2768-m gives ±0.2 for sizes over 6 and up to 30 mm.",
-  "record": "{\n  \"text\": \"4x Ø6.6 THRU\",\n  \"type\": \"hole\",\n  \"count\": 4,\n  \"nominal\": \"6.6\",\n  \"upper\": \"0.2\",\n  \"lower\": \"-0.2\",\n  \"tolerance_from\": \"ISO 2768-m\",\n  \"unit\": \"mm\",\n  \"page\": 1,\n  \"box\": [487, 38, 621, 64],\n  \"read_by\": \"pdf_text\",\n  \"score\": 0.97,\n  \"flags\": []\n}"
+  "record": "{\n  \"id\": \"plate-001\",\n  \"page\": 1,\n  \"box\": [487, 38, 621, 64],\n  \"text\": \"4x Ø6.6 THRU\",\n  \"kind\": \"diameter\",\n  \"count\": 4,\n  \"size\": \"6.6\",\n  \"through\": true,\n  \"read_by\": \"text\",\n  \"checks\": {\"low\": \"6.4\", \"high\": \"6.8\", \"from\": \"ISO 2768-m, 1989\"}\n}"
  },
  "pos": {
   "why": "The frame names datums A, B and C. All three are found on the sheet, so the check passes.",
-  "record": "{\n  \"text\": \"⌖ | Ø0.2 | A | B | C\",\n  \"type\": \"position\",\n  \"tolerance\": \"0.2\",\n  \"datums\": [\"A\", \"B\", \"C\"],\n  \"unit\": \"mm\",\n  \"page\": 1,\n  \"box\": [487, 67, 657, 103],\n  \"read_by\": \"pdf_text\",\n  \"score\": 0.93,\n  \"flags\": []\n}"
+  "record": "{\n  \"id\": \"plate-002\",\n  \"page\": 1,\n  \"box\": [487, 67, 657, 103],\n  \"text\": \"⌖ Ø0.2 A B C\",\n  \"kind\": \"gdt\",\n  \"characteristic\": \"position\",\n  \"size\": \"0.2\",\n  \"diameter_zone\": true,\n  \"datums\": [\"A\", \"B\", \"C\"],\n  \"read_by\": \"shape\"\n}"
  },
  "bore": {
   "why": "H7 is a fit. The limits for 25 mm come from the ISO 286 tables: 25.000 to 25.021 mm.",
-  "record": "{\n  \"text\": \"Ø25 H7\",\n  \"type\": \"hole\",\n  \"count\": 1,\n  \"nominal\": \"25\",\n  \"fit\": \"H7\",\n  \"upper\": \"0.021\",\n  \"lower\": \"0\",\n  \"tolerance_from\": \"ISO 286\",\n  \"unit\": \"mm\",\n  \"page\": 1,\n  \"box\": [259, 33, 333, 60],\n  \"read_by\": \"pdf_text\",\n  \"score\": 0.98,\n  \"flags\": []\n}"
+  "record": "{\n  \"id\": \"plate-003\",\n  \"page\": 1,\n  \"box\": [259, 33, 333, 60],\n  \"text\": \"Ø25 H7\",\n  \"kind\": \"diameter\",\n  \"size\": \"25\",\n  \"fit\": \"H7\",\n  \"read_by\": \"text\",\n  \"checks\": {\"low\": \"25.000\", \"high\": \"25.021\", \"from\": \"ISO 286-1 H7\"}\n}"
  },
  "m8": {
   "why": "ISO lists pitches of 1.25, 1 and 0.75 for M8. This could be a misread digit or a mistake on the drawing, so an engineer has to decide.",
-  "record": "{\n  \"text\": \"2x M8x1.5\",\n  \"type\": \"thread\",\n  \"count\": 2,\n  \"nominal\": \"8\",\n  \"pitch\": \"1.5\",\n  \"unit\": \"mm\",\n  \"page\": 1,\n  \"box\": [89, 72, 192, 98],\n  \"read_by\": \"pdf_text\",\n  \"score\": 0.41,\n  \"flags\": [\"1.5 is not an ISO pitch for M8. Expected 1.25, 1 or 0.75.\"]\n}"
+  "record": "{\n  \"id\": \"plate-004\",\n  \"page\": 1,\n  \"box\": [89, 72, 192, 98],\n  \"text\": \"2x M8x1.5\",\n  \"kind\": \"thread\",\n  \"count\": 2,\n  \"size\": \"8\",\n  \"pitch\": \"1.5\",\n  \"read_by\": \"text\",\n  \"flags\": [\"1.5 is no pitch of ISO 261 for M8\"]\n}"
  },
  "wid": {
   "why": "The tolerance is printed beside the size, so it is used as it is.",
-  "record": "{\n  \"text\": \"120 ±0.2\",\n  \"type\": \"length\",\n  \"nominal\": \"120\",\n  \"upper\": \"0.2\",\n  \"lower\": \"-0.2\",\n  \"tolerance_from\": \"printed\",\n  \"unit\": \"mm\",\n  \"page\": 1,\n  \"box\": [253, 433, 343, 457],\n  \"read_by\": \"pdf_text\",\n  \"score\": 0.99,\n  \"flags\": []\n}"
+  "record": "{\n  \"id\": \"plate-005\",\n  \"page\": 1,\n  \"box\": [253, 433, 343, 457],\n  \"text\": \"120 ±0.2\",\n  \"kind\": \"length\",\n  \"size\": \"120\",\n  \"upper\": \"+0.2\",\n  \"lower\": \"-0.2\",\n  \"read_by\": \"text\",\n  \"checks\": {\"low\": \"119.8\", \"high\": \"120.2\", \"from\": \"Printed\"}\n}"
  },
  "hgt": {
   "why": "No tolerance is printed. ISO 2768-m gives ±0.3 for sizes over 30 and up to 120 mm.",
-  "record": "{\n  \"text\": \"80\",\n  \"type\": \"length\",\n  \"nominal\": \"80\",\n  \"upper\": \"0.3\",\n  \"lower\": \"-0.3\",\n  \"tolerance_from\": \"ISO 2768-m\",\n  \"unit\": \"mm\",\n  \"page\": 1,\n  \"box\": [25, 239, 51, 281],\n  \"read_by\": \"pdf_text\",\n  \"score\": 0.96,\n  \"flags\": []\n}"
+  "record": "{\n  \"id\": \"plate-006\",\n  \"page\": 1,\n  \"box\": [25, 239, 51, 281],\n  \"text\": \"80\",\n  \"kind\": \"length\",\n  \"size\": \"80\",\n  \"read_by\": \"text\",\n  \"checks\": {\"low\": \"79.7\", \"high\": \"80.3\", \"from\": \"ISO 2768-m, 1989\"}\n}"
  },
  "thk": {
   "why": "The tolerance is printed beside the size. If a STEP file came with the drawing, its thickness would be compared too.",
-  "record": "{\n  \"text\": \"16 ±0.1\",\n  \"type\": \"length\",\n  \"nominal\": \"16\",\n  \"upper\": \"0.1\",\n  \"lower\": \"-0.1\",\n  \"tolerance_from\": \"printed\",\n  \"unit\": \"mm\",\n  \"page\": 1,\n  \"box\": [583, 427, 667, 452],\n  \"read_by\": \"pdf_text\",\n  \"score\": 0.98,\n  \"flags\": []\n}"
+  "record": "{\n  \"id\": \"plate-007\",\n  \"page\": 1,\n  \"box\": [583, 427, 667, 452],\n  \"text\": \"16 ±0.1\",\n  \"kind\": \"length\",\n  \"size\": \"16\",\n  \"upper\": \"+0.1\",\n  \"lower\": \"-0.1\",\n  \"read_by\": \"text\",\n  \"checks\": {\"low\": \"15.9\", \"high\": \"16.1\", \"from\": \"Printed\"}\n}"
  },
  "mat": {
   "why": "Read from the title block. A drawing with no material is flagged as incomplete.",
-  "record": "{\n  \"text\": \"EN AW-6082 T6\",\n  \"type\": \"material\",\n  \"field\": \"title_block.material\",\n  \"page\": 1,\n  \"box\": [433, 515, 605, 545],\n  \"read_by\": \"pdf_text\",\n  \"score\": 0.95,\n  \"flags\": []\n}"
+  "record": "{\n  \"title_block\": {\n    \"material\": \"EN AW-6082 T6\"\n  }\n}"
  }
 }
 </script>

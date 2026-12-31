@@ -36,8 +36,60 @@ and shows you what to look at before you quote or inspect.
 <p align="center"><sub>Illustration of the planned review screen, with sample data.</sub></p>
 
 > [!IMPORTANT]
-> **There is nothing to install yet.** The design is public, and work towards version 0.0.1 has started.
-> To hear about the first release, choose **Watch → Custom → Releases** at the top of this page.
+> **Version 0.0.1 is being tested and is not on PyPI yet.** You can [run it from the source](#try-it). <!-- before-release -->
+> To hear about each release, choose **Watch → Custom → Releases** at the top of this page.
+
+## Try it
+
+The first version is a command. It turns a PDF that a CAD program exported into an Excel sheet, on your own computer, without AI and without internet.
+
+**1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/)**, a free tool that also brings the right Python.
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Windows and macOS are not tested yet. They come after version 0.1. To try it on Windows, run `winget install --id=astral-sh.uv -e` in PowerShell. Then close the window and open a new one.
+
+**2. Install OpenToolroom.**
+
+```bash
+uv tool install opentoolroom
+```
+
+Until 0.0.1 is on PyPI, use the source instead. You need Git for this: <!-- before-release -->
+
+```bash
+git clone https://github.com/opentoolroom/opentoolroom
+cd opentoolroom
+uv tool install ./apps/server
+```
+
+If your computer does not know the command `opentoolroom` afterwards, run `uv tool update-shell` and open a new window.
+
+**3. Read a drawing.** Use your own PDF, or download our [example bracket](benchmarks/practice/EX-01_example_bracket.pdf). Run this in the folder where the file is:
+
+```text
+$ opentoolroom read EX-01_example_bracket.pdf
+EX-01_example_bracket.pdf, 1 page, A4, mm
+  10 values read, 1 needs a look, 0 places not read
+  Not read from the title block: projection. Look on the sheet
+  Saved EX-01_example_bracket.xlsx and EX-01_example_bracket.json
+An engineer must check these values before use.
+```
+
+**4. Open the Excel sheet.** Yellow rows need a look, and the last column says why. The sheet `Not read` lists every place that you must read yourself.
+
+| Version 0.0.1 reads | It does not read yet, and says so |
+| :-- | :-- |
+| Sizes, tolerances, fits, radii, angles, chamfers | Scans, photos, and PDF files without text |
+| Metric threads, counterbores, countersinks | Inch fractions, and threads such as 1/4-20 UNC |
+| GD&T frames and datums that are text | Some GD&T signs that are drawn as lines |
+| Title block and notes | Hole tables, parts lists, bends and thickness |
+
+**How well does it read?** On 20 drawings it had never seen, 304 of 308 sizes were right (98.7%), and the other 4 were flagged or listed as not read. Two earlier tests had 3 mistakes and 1 mistake without a flag, so it can still happen. After the last test we added a small rule for a depth with its own tolerance, and warnings for title block fields that were not read. These sheets are all of one kind, from the [MechAtlas](https://huggingface.co/datasets/XUXU666/MechAtlas) dataset (CC BY 4.0), and have almost no GD&T. An AI wrote the right answers before the test, and an engineer confirmed them afterwards. Expect lower scores on other drawings, so check every sheet.
+
+It is made for sheet metal and milled parts, and tested on Linux only. Your drawing never leaves your computer.
 
 ## What is OpenToolroom?
 
@@ -101,21 +153,20 @@ Each step passes a written, versioned data format to the next, so any part can b
 
 ### What you get back
 
-Every value keeps its printed text, its place on the sheet, how it was read and why it was flagged. This is a draft of one record:
+Every value keeps its printed text, its place on the sheet, how it was read and why it was flagged. This is one record:
 
 ```json
 {
-  "text": "2x M8x1.5",
-  "type": "thread",
-  "count": 2,
-  "nominal": "8",
-  "pitch": "1.5",
-  "unit": "mm",
+  "id": "bracket-001",
   "page": 1,
-  "box": [89, 72, 192, 98],
-  "read_by": "pdf_text",
-  "score": 0.41,
-  "flags": ["1.5 is not an ISO pitch for M8. Expected 1.25, 1 or 0.75."]
+  "box": [100.0, 88.0, 141.5, 97.0],
+  "text": "2x M8x1.5",
+  "kind": "thread",
+  "count": 2,
+  "size": "8",
+  "pitch": "1.5",
+  "read_by": "text",
+  "flags": ["1.5 is no pitch of ISO 261 for M8"]
 }
 ```
 
@@ -150,7 +201,7 @@ One core reads every drawing. A part pack adds what is special about one type of
 Work moves by release, not by date. Each release does something useful by itself.
 
 - [x] **0.0.0 Groundwork.** 20 drawings with right answers, a test of what their PDF text holds, and the first data formats.
-- [ ] **0.0.1 Reader.** A CAD-exported PDF becomes a checked Excel sheet from the command line, with no AI. It says what it could not read. *Working on it now.*
+- [ ] **0.0.1 Reader.** A CAD-exported PDF becomes a checked Excel sheet from the command line, with no AI. It says what it could not read. *Working on it now.* <!-- before-release -->
 - [ ] **0.0.2 AI reading.** Scans, photos and the remaining drawn symbols work, and a test compares how well each AI model reads.
 - [ ] **0.0.3 Receive and review.** Upload in the browser, correct values on the drawing, and approve them.
 - [ ] **0.0.4 Inspection.** Ballooned PDF and inspection sheet.
@@ -163,7 +214,7 @@ The [full roadmap](ROADMAP.md) has the accuracy targets, the release conditions 
 
 ## Repository layout
 
-The folders are in place and the code arrives release by release. Each folder has a short guide to what belongs in it.
+The reader is in `packages/core` and `packs`, and its command in `apps/server`. The other folders wait for their release. Each folder has a short guide to what belongs in it.
 
 ```text
 opentoolroom/
@@ -187,7 +238,7 @@ opentoolroom/
 
 ## Contributing
 
-You can help before there is any code:
+You can help without writing code:
 
 - **Tell us how you work.** [Share how you quote or inspect](https://github.com/opentoolroom/opentoolroom/discussions) and which details get missed.
 - **Suggest a check** that would have saved you a scrapped part. [Open a check request](https://github.com/opentoolroom/opentoolroom/issues/new?template=check_request.yml).

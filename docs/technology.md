@@ -31,8 +31,8 @@ A local AI model always runs beside the app and not inside its container, becaus
 | Area | Choice | Reason |
 | :-- | :-- | :-- |
 | Language | Python 3.14. Versions 3.12 and 3.13 also work | The CAD engine has no build for 3.15 yet |
-| Reading PDFs | pdfplumber, pypdfium2 | Permissive licences, so the core can stay Apache-2.0 |
-| Data formats | Pydantic, JSON Schema | One definition for the code and for [`specs`](../specs) |
+| Reading PDFs | pypdfium2 | Permissive licences, so the core can stay Apache-2.0. It gives text, angles and lines, so no second library is needed |
+| Data formats | JSON Schema. Pydantic when the API comes | One definition for the code and for [`specs`](../specs) |
 | AI models | Two small connectors, on httpx | Few packages to trust in an app that holds customer drawings |
 | API | FastAPI | Describes its own API, which the dashboard and other tools can use |
 | Database | SQLAlchemy, Alembic, SQLite, PostgreSQL 18 | One set of code for a single PC and a server |
@@ -43,7 +43,9 @@ A local AI model always runs beside the app and not inside its container, becaus
 | STEP and DXF, optional | OpenCascade through cadquery-ocp, ezdxf | A separate install, because the CAD engine is large |
 | 3D viewer, later | three.js | The server converts the STEP file, so the browser stays light |
 | HTTPS on a server | Caddy | Gets and renews certificates by itself |
-| Quality | uv, Ruff, pytest, Playwright, GitHub Actions | Quick checks on every change |
+| Quality | uv, Ruff, mypy, pytest, Playwright, GitHub Actions | Quick checks on every change |
+
+**In use today:** pypdfium2 and openpyxl. For development also uv, Ruff, mypy, pytest, jsonschema, Pillow, ReportLab and GitHub Actions. `scripts/check_licences.py` looks at the licence of every package that users install.
 
 ### Left out on purpose
 
